@@ -1,17 +1,11 @@
 {
   "skill": "tweet-digest",
-  "last_analyzed": "2026-12-18T20:30:52Z",
+  "last_analyzed": "2026-12-19T19:53:05Z",
   "quality_score": 3,
-  "assessment": "Accurate-looking digest of three @aeonframework posts with links; the tweet IDs are timestamp-consistent with a Dec 2026 run, but the output shows no fetch evidence and coverage is thin.",
+  "assessment": "Completes the account-based digest job with dated theme groupings, per-tweet links, and explicit caveats that the claims are unverified and the source is a Grok fallback. It is thin, covering one account's self-promotion, and the links cannot be checked from here, but nothing reads as invented.",
   "flags": [],
   "avg_score": 2.4,
   "history": [
-    {
-      "date": "2026-10-21",
-      "score": 3,
-      "ts": "2026-10-21T19:33:32Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-22",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-12-18",
       "score": 3,
       "ts": "2026-12-18T20:30:52Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-19",
+      "score": 3,
+      "ts": "2026-12-19T19:53:05Z",
       "harness": "claude"
     }
   ]

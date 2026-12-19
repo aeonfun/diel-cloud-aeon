@@ -1,0 +1,161 @@
+{
+  "root": "card-root",
+  "state": {},
+  "elements": {
+    "card-root": {
+      "type": "Card",
+      "props": {
+        "title": "Tweet Digest: 2026-12-19"
+      },
+      "children": [
+        "h-theme-1",
+        "post-1",
+        "post-2",
+        "sep-1",
+        "h-theme-2",
+        "post-3",
+        "post-4",
+        "sep-2",
+        "source-alert"
+      ]
+    },
+    "h-theme-1": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Aeon stack and skills",
+        "level": "h3"
+      }
+    },
+    "post-1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "tw-1",
+        "link-1"
+      ]
+    },
+    "tw-1": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Announces the Aeon stack, 7 open-source products under one token (Diel Cloud, soul.md, OpenDia, MiroShark, allbox, x402aff, minitor)"
+      }
+    },
+    "link-1": {
+      "type": "Link",
+      "props": {
+        "label": "View post",
+        "href": "https://x.com/aeonframework/status/2133099919422415211"
+      }
+    },
+    "post-2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "tw-2",
+        "link-2"
+      ]
+    },
+    "tw-2": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Says there are 93 skills for an Aeon agent, grouped by content, security, DeFi, dev, BD, research and self-improvement"
+      }
+    },
+    "link-2": {
+      "type": "Link",
+      "props": {
+        "label": "View post",
+        "href": "https://x.com/aeonframework/status/2133907221314678917"
+      }
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "h-theme-2": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Security",
+        "level": "h3"
+      }
+    },
+    "post-3": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "tw-3",
+        "link-3"
+      ]
+    },
+    "tw-3": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Claims 7.5M GitHub stars are now secured by Aeon, framed as security as a public good (account's own claim, not verified)"
+      }
+    },
+    "link-3": {
+      "type": "Link",
+      "props": {
+        "label": "View post",
+        "href": "https://x.com/aeonframework/status/2133907232102273406"
+      }
+    },
+    "post-4": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "tw-4",
+        "link-4"
+      ]
+    },
+    "tw-4": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Says its cybersecurity benchmark is live, covering 65 models, 7,720 runs and an $8,000 budget (account's own claim, not verified)"
+      }
+    },
+    "link-4": {
+      "type": "Link",
+      "props": {
+        "label": "View post",
+        "href": "https://x.com/aeonframework/status/2133907218005385504"
+      }
+    },
+    "sep-2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "source-alert": {
+      "type": "Alert",
+      "props": {
+        "title": "Source",
+        "message": "Grok x_search fallback. twitterapi.io returned 410 service_discontinued.",
+        "type": "warning"
+      }
+    }
+  }
+}
