@@ -6,7 +6,7 @@ description: Price performance report for the project's token — price, volume,
 var: ""
 tags: [crypto]
 mode: write
-requires: [TWITTER_API_KEY, ALCHEMY_API_KEY?, XAI_API_KEY?, BASE_RPC_URL?]
+requires: [XAI_API_KEY, ALCHEMY_API_KEY?, BASE_RPC_URL?]
 capabilities: [external_api]
 ---
 <!-- autoresearch: variation B — verdict-first template, threshold-based classification, true deltas from persistent STATE log, skip-when-empty sections -->
@@ -237,7 +237,7 @@ Write the real hour count in the header (`Since last report (19h)`). With no pri
 - GeckoTerminal trades: https://api.geckoterminal.com/api/v2/networks/base/pools/POOL_ADDRESS/trades (HH:MM)
 - DexScreener: https://api.dexscreener.com/latest/dex/tokens/CONTRACT_ADDRESS (HH:MM) [price within X.X% of GeckoTerminal | diverged X.X%, deeper pool used]
 - Treasury balances: eth_getBalance on https://RPC_HOST for N wallets (HH:MM)
-- X search: https://api.twitterapi.io/twitter/tweet/advanced_search (query, N tweets kept) (HH:MM) [or https://api.x.ai/v1/responses (x_search fallback)]
+- X search: https://api.x.ai/v1/responses (Grok x_search, N tweets kept) (HH:MM)
 - Prior values: price 24h ago from the hourly candle opened HH:MM UTC (MM-DD) [or the top pool's own 24h change]; TOKEN_REPORT_STATE lines in memory/logs/ (last report: YYYY-MM-DD HH:MM UTC, Nh ago; 7d: YYYY-MM-DD; 30d: YYYY-MM-DD or daily OHLCV)
 - Not used: X search (no key | under 2 tweets cleared the bar | API error) · treasury (not configured | fetch failed) · DexScreener (fetch failed)
 ```
@@ -256,34 +256,19 @@ Write the real hour count in the header (`Since last report (19h)`). With no pri
 
 ### 6. Social sentiment (conditional)
 
-**Path A - twitterapi.io (primary).** Structured tweet objects with exact engagement counts and real permalinks - no fabrication risk, ~700ms. Search the last 24h for the ticker or contract, then keep tweets clearing the engagement bar. Auth via `./secretcurl` with the literal `{TWITTER_API_KEY}` placeholder (never `$TWITTER_API_KEY`; see CLAUDE.md -> Network & Secrets):
-
-First `date -u +%Y-%m-%d` (prints TODAY) and `date -u -d '1 day ago' +%Y-%m-%d` (prints SINCE), each as its own call. Then one call with the ticker, contract and both dates written in literally (no `VAR=$(...)`, no `$` on the line):
+**Source: xAI Grok `x_search`.** twitterapi.io shut down for good on 2026-12-19 (every call returns HTTP 410), so Grok's `x_search` is the only X source. Call it **in-run** with `./secretcurl` and the literal `{XAI_API_KEY}` placeholder (never `$XAI_API_KEY`; see CLAUDE.md -> Network & Secrets). Build the body with a literal `jq -n` filter, the ticker and contract written in, and pipe it straight into the send in one call; it prints `http=<code>` before you parse:
 
 ```bash
-./secretcurl -s -o /tmp/tw-token.json -w 'twitterapi http=%{http_code} bytes=%{size_download}\n' -G "https://api.twitterapi.io/twitter/tweet/advanced_search" \
-  --data 'query=%24<TICKER>%20OR%20CONTRACT_ADDRESS%20since:<SINCE>%20until:<TODAY>' --data 'queryType=Latest' -H "X-API-Key: {TWITTER_API_KEY}"
-```
-
-`%24` is the cashtag `$`, sent already URL-encoded (spaces as `%20`) so no `$` lands on the command line, where it reads as a shell expansion and is refused. `<TICKER>` is the bare tracked ticker (e.g. `AEON`), `CONTRACT_ADDRESS` the token address. On HTTP 200, keep tweets with >=10 engagement, top 5 by likes, in one literal `jq` call:
-
-```bash
-jq -r '[.tweets[] | select((.likeCount + .retweetCount + .replyCount) >= 10)] | sort_by(-.likeCount) | .[:5][] | [.author.userName, .likeCount, .retweetCount, .replyCount, .url, .text] | @tsv' /tmp/tw-token.json
-```
-
-On `HTTP=200` with >=2 tweets clearing the bar, build the Social Pulse section, exclude obvious bots and generic shill posts, and set `xai=ok` in the footer.
-
-**Path B - xAI Grok `x_search` (fallback).** Only if Path A returned non-2xx, empty, timed out, or `TWITTER_API_KEY` is not on the run notes' "Keys set for this run" line. Call it **in-run** with `./secretcurl` and the literal `{XAI_API_KEY}` placeholder (never `$XAI_API_KEY`; see CLAUDE.md -> Network & Secrets). Build the body with a literal `jq -n` filter, the ticker and contract written in, and pipe it straight into the send in one call:
-
-```bash
-jq -n '{model:"grok-4-1-fast", input:[{role:"user",content:"Search X for the TICKER cashtag or CONTRACT_ADDRESS mentions in the last 24 hours with at least 10 likes. Return up to 5 notable tweets with @handle, engagement counts, and a one-line summary of the claim or vibe. Exclude obvious bots and generic shill posts."}], tools:[{type:"x_search"}]}' \
-  | ./secretcurl -s -X POST "https://api.x.ai/v1/responses" \
+jq -n '{model:"grok-4-1-fast", input:[{role:"user",content:"Search X for the TICKER cashtag or CONTRACT_ADDRESS mentions in the last 24 hours with at least 10 likes. Return up to 5 notable tweets with @handle, exact engagement counts (likes, retweets, replies), the direct link (https://x.com/handle/status/ID), and a one-line summary of the claim or vibe. Exclude obvious bots and generic shill posts. Only posts the search actually returned; never invent ids, handles or counts."}], tools:[{type:"x_search"}]}' \
+  | ./secretcurl -m 90 -s -o /tmp/xai-token-out.json -w 'http=%{http_code}\n' -X POST "https://api.x.ai/v1/responses" \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer {XAI_API_KEY}" \
   --data-binary @-
 ```
 
-If neither path returns at least 2 tweets that clear the engagement bar, skip the Social Pulse section and set `xai=skip`. On API error on both paths, set `xai=fail` and skip. If neither `TWITTER_API_KEY` nor `XAI_API_KEY` is on the run notes' "Keys set for this run" line, set `xai=skip` (never test a key with a shell command: those calls are refused). Only `xai=ok` adds the X search line to the Sources block; on `skip` or `fail` it goes on the `Not used:` line, and the article cites no X post at all (not in Social Pulse, Context or What changed), even one found some other way.
+On `http=200`, parse `/tmp/xai-token-out.json` with `jq -r '.output[] | select(.type == "message") | .content[] | select(.type == "output_text") | .text' /tmp/xai-token-out.json`; keep only tweets with a real `https://x.com/<handle>/status/<digits>` link. With >=2 tweets clearing the bar, build the Social Pulse section, exclude obvious bots and generic shill posts, and set `xai=ok` in the footer.
+
+If the search returns fewer than 2 tweets that clear the engagement bar, skip the Social Pulse section and set `xai=skip`. On a non-2xx `http`, a `--max-time` timeout, or a 200 with an empty body, set `xai=fail` and skip. If `XAI_API_KEY` is not on the run notes' "Keys set for this run" line, set `xai=skip` (never test a key with a shell command: those calls are refused). Only `xai=ok` adds the X search line to the Sources block; on `skip` or `fail` it goes on the `Not used:` line, and the article cites no X post at all (not in Social Pulse, Context or What changed), even one found some other way.
 
 ### 7. Save article
 
@@ -338,7 +323,7 @@ The `Treasury:` line is included ONLY when step 2b populated treasury_eth_total 
 
 ## Sandbox note
 
-Public reads (GeckoTerminal, DexScreener, the keyless Base RPC `mainnet.base.org`) use plain `curl`; on a real failure (non-2xx / timeout / empty), retry with **WebFetch** - it accepts the JSON body for the `eth_getBalance` POST. The auth'd calls (Alchemy fallback, twitterapi.io + api.x.ai Social Pulse) run **in-run** via `./secretcurl` with `{ALCHEMY_API_KEY}` / `{TWITTER_API_KEY}` / `{XAI_API_KEY}` placeholders - no pre-fetch / post-process plumbing.
+Public reads (GeckoTerminal, DexScreener, the keyless Base RPC `mainnet.base.org`) use plain `curl`; on a real failure (non-2xx / timeout / empty), retry with **WebFetch** - it accepts the JSON body for the `eth_getBalance` POST. The auth'd calls (Alchemy fallback, api.x.ai Grok `x_search` Social Pulse) run **in-run** via `./secretcurl` with `{ALCHEMY_API_KEY}` / `{XAI_API_KEY}` placeholders - no pre-fetch / post-process plumbing.
 
 The Alchemy fallback in step 2b puts the key in the URL path through `./secretcurl`'s `{ALCHEMY_API_KEY}` placeholder; a bare `$ALCHEMY_API_KEY` on the line (even inside the URL) is refused, so never inline it. If Alchemy is unset, skip silently — the keyless public RPC + WebFetch are enough.
 
