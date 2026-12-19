@@ -5,7 +5,7 @@ category: basics
 description: Account-based digest of recent tweets from tracked X/Twitter accounts. Sibling to fetch-tweets (keyword) and tweet-roundup (topic).
 var: ""
 tags: [social]
-requires: [TWITTER_API_KEY, XAI_API_KEY?]
+requires: [XAI_API_KEY]
 ---
 > **${var}** — Optional. If set, restrict to that single account (or topic filter). If empty, processes every account in `memory/topics/tracked-accounts.yml`.
 
@@ -48,34 +48,19 @@ Read `memory/MEMORY.md` for context and the last 2 days of `memory/logs/` to ded
 
 For each `handle` in the config (or just the one from `${var}` if set):
 
-**Path A - twitterapi.io (primary).** `/user/last_tweets` returns structured tweet objects (exact engagement counts, real permalinks, parsed fields) in ~700ms - no fabrication risk. It has no server-side date filter, so keep the last 3 days client-side on `.createdAt`. Auth via `./secretcurl` with the literal `{TWITTER_API_KEY}` placeholder (never `$TWITTER_API_KEY`; see CLAUDE.md -> Network & Secrets):
+**Source: xAI Grok `x_search`.** twitterapi.io shut down for good on 2026-12-19 (every call returns HTTP 410), so Grok's `x_search` is the only X source. Call it **in-run** with `./secretcurl` (the literal `{XAI_API_KEY}` placeholder - never `$XAI_API_KEY`; see CLAUDE.md -> Network & Secrets).
 
-Each Bash call is one command with every value written in literally: no `VAR=$(...)`, no `$HANDLE`, no loop, no `>` redirect, no `$name` inside a jq filter (the run refuses all of those). First `date -u -d '3 days ago' +%Y-%m-%d` as its own call (prints SINCE). Then one call per handle, the handle written in:
-
-```bash
-./secretcurl -m 30 -s -o /tmp/tw-td.json -w 'twitterapi http=%{http_code} bytes=%{size_download}\n' -G "https://api.twitterapi.io/twitter/user/last_tweets" \
-  --data-urlencode "userName=<HANDLE>" -H "X-API-Key: {TWITTER_API_KEY}"
-```
-
-On HTTP 200, list the last-3-day originals (createdAt is Twitter native format; strptime normalizes it to a date; replies and RTs skipped) with one `jq` call, SINCE written in literally:
+Each Bash call is one command with every value written in literally: no `VAR=$(...)`, no `$HANDLE`, no loop, no `>` redirect, no `$name` inside a jq filter (the run refuses all of those). Build the body with a literal `jq -n` filter, the handle written in, and pipe it straight into the send in one call; it prints `http=<code>` before you parse:
 
 ```bash
-jq -r '.data.tweets[] | select((.isReply // false) | not) | select((try (.createdAt | strptime("%a %b %d %H:%M:%S %z %Y") | strftime("%Y-%m-%d")) catch (.createdAt[0:10])) >= "<SINCE>") | [.author.userName, (try (.createdAt | strptime("%a %b %d %H:%M:%S %z %Y") | strftime("%Y-%m-%d")) catch (.createdAt[0:10])), .likeCount, .retweetCount, .replyCount, .url, .text] | @tsv' /tmp/tw-td.json
-```
-
-On `HTTP=200` with parsed rows, take the 5 most interesting or substantive tweets for that handle; paginate with `&cursor=<next_cursor>` only if you need older in-window tweets.
-
-**Path B - xAI Grok `x_search` (fallback).** Only if a handle's Path A returned non-2xx, empty, or timed out (or `TWITTER_API_KEY` is not on the run notes' "Keys set for this run" line). Call Grok's `x_search` **in-run** with `./secretcurl` (the literal `{XAI_API_KEY}` placeholder - never `$XAI_API_KEY`; see CLAUDE.md -> Network & Secrets). Build the body with a literal `jq -n` filter, the handle written in, and pipe it straight into the send in one call; it prints `http=<code>` before you parse:
-
-```bash
-jq -n '{model:"grok-4-1-fast", input:[{role:"user",content:"Search X for the latest tweets from @<HANDLE> in the last 3 days. Return the 5 most interesting or substantive tweets. For each: full text, date, direct link (https://x.com/<HANDLE>/status/ID). Skip retweets of others."}], tools:[{type:"x_search"}]}' \
-  | ./secretcurl -m 60 -s -o /tmp/xai-td-out.json -w 'http=%{http_code}\n' -X POST "https://api.x.ai/v1/responses" \
+jq -n '{model:"grok-4-1-fast", input:[{role:"user",content:"Search X for the latest tweets from @<HANDLE> in the last 3 days. Return the 5 most interesting or substantive tweets. For each: full text, date, direct link (https://x.com/<HANDLE>/status/ID). Skip retweets of others. Only posts the search actually returned; never invent ids or text."}], tools:[{type:"x_search"}]}' \
+  | ./secretcurl -m 90 -s -o /tmp/xai-td-out.json -w 'http=%{http_code}\n' -X POST "https://api.x.ai/v1/responses" \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer {XAI_API_KEY}" \
   --data-binary @-
 ```
 
-Then parse `/tmp/xai-td-out.json` for the tweets. If neither `TWITTER_API_KEY` nor `XAI_API_KEY` is on the run notes' "Keys set for this run" line (never test a key with a shell command: those calls are refused), log `TWEET_DIGEST_NO_KEY: skill requires TWITTER_API_KEY or XAI_API_KEY` and exit (no notification). On a non-2xx `http`, a `--max-time` timeout, or a 200 with an empty body on both paths, record the real reason (`http-<code>` / `timeout` / `empty`) and skip that handle - never blame a "sandbox".
+Then parse `/tmp/xai-td-out.json` for the tweets; keep only links of the form `https://x.com/<HANDLE>/status/<digits>`. If `XAI_API_KEY` is not on the run notes' "Keys set for this run" line (never test a key with a shell command: those calls are refused), log `TWEET_DIGEST_NO_KEY: skill requires XAI_API_KEY` and exit (no notification). On a non-2xx `http`, a `--max-time` timeout, or a 200 with an empty body, record the real reason (`http-<code>` / `timeout` / `empty`) and skip that handle - never blame a "sandbox".
 
 **Dedup:** grep the last 2 days of `memory/logs/` for `https://x.com/` URLs already reported. Drop any candidate URL that's already been seen.
 
@@ -108,9 +93,8 @@ Append to `memory/logs/${today}.md` with the tweet URLs reported (so the next ru
 
 ## Fetching - in-run, no prefetch
 
-Auth'd calls run **in-run** via `./secretcurl` with a literal `{ENV}` placeholder - twitterapi.io (`{TWITTER_API_KEY}`, primary) and X.AI Grok (`{XAI_API_KEY}`, fallback); see step 1 and CLAUDE.md -> Network & Secrets. There is **no** prefetch/cache step - the retired `.xai-cache/` + `scripts/prefetch-xai.sh` pattern no longer exists; do not reference it.
+Auth'd calls run **in-run** via `./secretcurl` with the literal `{XAI_API_KEY}` placeholder (X.AI Grok `x_search`); see step 1 and CLAUDE.md -> Network & Secrets. There is **no** prefetch/cache step - the retired `.xai-cache/` + `scripts/prefetch-xai.sh` pattern no longer exists; do not reference it.
 
 ## Environment Variables
 
-- `TWITTER_API_KEY` - primary. twitterapi.io key (`X-API-Key` header) for structured tweet fetches via `/user/last_tweets`.
-- `XAI_API_KEY` - optional fallback. X.AI API key for Grok's `x_search` tool when twitterapi.io is unavailable.
+- `XAI_API_KEY` - required. X.AI API key for Grok's `x_search` tool (twitterapi.io shut down 2026-12-19).
