@@ -1,11 +1,10 @@
-*Tweet Digest: 2026-12-19*
+*Tweet Digest: 2026-12-20*
 
-*Theme: Aeon stack and skills*
-@aeonframework: Announces the Aeon stack, 7 open-source products under one token (Diel Cloud, soul.md, OpenDia, MiroShark, allbox, x402aff, minitor) - [link](https://x.com/aeonframework/status/2133099919422415211)
-@aeonframework: Says there are 93 skills for an Aeon agent, grouped by content, security, DeFi, dev, BD, research and self-improvement - [link](https://x.com/aeonframework/status/2133907221314678917)
+*Theme: Scanner findings*
+@aeonframework: Quip Post-Quantum Chain audit found a stack-clear instruction that could wipe an error the bytecode checker had already caught, letting a broken program through. - [link](https://x.com/aeonframework/status/2134300726734328018)
+@aeonframework: MusicAssistant bug: regular users could read admin-only saved secrets (passwords, API keys); fixed as CVE-2026-151809. - [link](https://x.com/aeonframework/status/2133907226557288674)
 
-*Theme: Security*
-@aeonframework: Claims 7.5M GitHub stars are now secured by Aeon, framed as security as a public good (account's own claim, not verified) - [link](https://x.com/aeonframework/status/2133907232102273406)
-@aeonframework: Says its cybersecurity benchmark is live, covering 65 models, 7,720 runs and an $8,000 budget (account's own claim, not verified) - [link](https://x.com/aeonframework/status/2133907218005385504)
-
-_Source: Grok x_search fallback. twitterapi.io returned 410 service_discontinued._
+*Theme: Recognition and reach*
+@aeonframework: Received a bug bounty from Google for vulnerabilities found over the past months. - [link](https://x.com/aeonframework/status/2134597626645418222)
+@aeonframework: Points to the security page at aeon.fun/security. - [link](https://x.com/aeonframework/status/2134597629732626792)
+@aeonframework: 7.5M GitHub stars now secured, scaling to make security more of a public good. - [link](https://x.com/aeonframework/status/2133907229560787241)

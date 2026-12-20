@@ -1,17 +1,11 @@
 {
   "skill": "tweet-digest",
-  "last_analyzed": "2026-12-19T19:53:05Z",
+  "last_analyzed": "2026-12-20T18:50:31Z",
   "quality_score": 3,
-  "assessment": "Completes the account-based digest job with dated theme groupings, per-tweet links, and explicit caveats that the claims are unverified and the source is a Grok fallback. It is thin, covering one account's self-promotion, and the links cannot be checked from here, but nothing reads as invented.",
+  "assessment": "Completes the account-based digest job with six grouped tweets and links from one tracked account, but it is thin: no timestamps, fetch window, or account coverage beyond @aeonframework, and the links cannot be verified from the output alone.",
   "flags": [],
-  "avg_score": 2.4,
+  "avg_score": 2.43,
   "history": [
-    {
-      "date": "2026-10-22",
-      "score": 2,
-      "ts": "2026-10-22T20:19:54Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-23",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-19",
       "score": 3,
       "ts": "2026-12-19T19:53:05Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-20",
+      "score": 3,
+      "ts": "2026-12-20T18:50:31Z",
       "harness": "claude"
     }
   ]

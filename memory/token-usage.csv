@@ -769,3 +769,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-19,token-report,claude-sonnet-5-5,22,7922,485945,44651
 2026-12-19,tweet-digest,claude-sonnet-5-5,18,3159,266534,36816
 2026-12-20,token-report,claude-sonnet-5-5,18,7775,359140,55283
+2026-12-20,tweet-digest,claude-sonnet-5-5,16,2645,224751,35315
