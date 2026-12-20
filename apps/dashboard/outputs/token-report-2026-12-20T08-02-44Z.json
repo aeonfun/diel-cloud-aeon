@@ -1,0 +1,125 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "$AEON: SLIDING",
+        "description": "token-report"
+      },
+      "children": [
+        "heading",
+        "summary",
+        "sep1",
+        "statsGrid",
+        "sep2",
+        "whaleNote",
+        "sep3",
+        "chartLink"
+      ]
+    },
+    "heading": {
+      "type": "Heading",
+      "props": {
+        "text": "$AEON: SLIDING",
+        "level": "h2"
+      }
+    },
+    "summary": {
+      "type": "Text",
+      "props": {
+        "text": "Price -11.4% over 24h on 1.93x average volume; whales sold 10 vs 5 buys.",
+        "variant": "lead"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "statsGrid": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "statPrice",
+        "statLiq",
+        "statVol",
+        "statBuySell",
+        "statWhales"
+      ]
+    },
+    "statPrice": {
+      "type": "Stat",
+      "props": {
+        "label": "Price",
+        "value": "$0.00004128",
+        "delta": "-11.4% (24h)",
+        "trend": "down"
+      }
+    },
+    "statLiq": {
+      "type": "Stat",
+      "props": {
+        "label": "Liq",
+        "value": "$513.9K",
+        "delta": "-7.2% since last report",
+        "trend": "down"
+      }
+    },
+    "statVol": {
+      "type": "Stat",
+      "props": {
+        "label": "Vol",
+        "value": "$187.2K",
+        "delta": "1.93× 7d"
+      }
+    },
+    "statBuySell": {
+      "type": "Stat",
+      "props": {
+        "label": "Buys/Sells",
+        "value": "373/274",
+        "delta": "ratio 1.36"
+      }
+    },
+    "statWhales": {
+      "type": "Stat",
+      "props": {
+        "label": "Whales",
+        "value": "15"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "whaleNote": {
+      "type": "Alert",
+      "props": {
+        "title": "Whale activity",
+        "message": "Whales sold 10 vs 5 buys.",
+        "type": "warning"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "chartLink": {
+      "type": "Link",
+      "props": {
+        "label": "Chart: GeckoTerminal pool",
+        "href": "https://www.geckoterminal.com/base/pools/0x4a9b9e13975d26f4e3e17c655593bb82145dd4452aedafb826d856b817c9cfd4"
+      }
+    }
+  }
+}
