@@ -1,17 +1,11 @@
 {
   "skill": "token-report",
-  "last_analyzed": "2026-12-20T08:02:44Z",
+  "last_analyzed": "2026-12-21T07:55:27Z",
   "quality_score": 4,
-  "assessment": "Substantive, well-structured price report whose key figures reconcile (24h change -11.4%, volume 1.93x, buy/sell 373/274, liquidity -7.2%, 21h gap to last report) and cite fetch times and API endpoints; minor ambiguity in the 'daily close peaked at $0.00004290' wording versus the $0.00004658 price 24h earlier, and the X post engagement figures could not be independently verified.",
+  "assessment": "Substantive, well-structured price report with a per-source list, fetch times, and endpoints; the key arithmetic checks out (+31.6% price, 1.69x volume, 1.15 buy/sell ratio), but the raw API data and X post metrics could not be independently verified from the output alone.",
   "flags": [],
-  "avg_score": 3.4,
+  "avg_score": 3.43,
   "history": [
-    {
-      "date": "2026-10-25",
-      "score": 3,
-      "ts": "2026-10-25T06:33:15Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-26",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-12-20",
       "score": 4,
       "ts": "2026-12-20T08:02:44Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-21",
+      "score": 4,
+      "ts": "2026-12-21T07:55:27Z",
       "harness": "claude"
     }
   ]

@@ -1,0 +1,130 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "$AEON: RALLYING"
+      },
+      "children": [
+        "status",
+        "summary",
+        "sep1",
+        "stats_grid",
+        "progress",
+        "sep2",
+        "chart_link"
+      ]
+    },
+    "status": {
+      "type": "Badge",
+      "props": {
+        "text": "RALLYING",
+        "variant": "default"
+      },
+      "children": []
+    },
+    "summary": {
+      "type": "Text",
+      "props": {
+        "text": "+31.6% in 24h on 1.69× the 7d average volume, under the 2.0× breakout bar.",
+        "variant": "lead"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "stats_grid": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "stat_price",
+        "stat_liq",
+        "stat_vol",
+        "stat_buys",
+        "stat_whales"
+      ]
+    },
+    "stat_price": {
+      "type": "Stat",
+      "props": {
+        "label": "Price",
+        "value": "$0.00005432",
+        "delta": "+31.6% 24h",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_liq": {
+      "type": "Stat",
+      "props": {
+        "label": "Liq",
+        "value": "$600.3K",
+        "delta": "+16.8% since last report",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_vol": {
+      "type": "Stat",
+      "props": {
+        "label": "Vol",
+        "value": "$202.8K",
+        "delta": "1.69× 7d avg",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_buys": {
+      "type": "Stat",
+      "props": {
+        "label": "Buys/Sells",
+        "value": "390/340",
+        "delta": "ratio 1.15",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_whales": {
+      "type": "Stat",
+      "props": {
+        "label": "Whales",
+        "value": "18"
+      },
+      "children": []
+    },
+    "progress": {
+      "type": "Progress",
+      "props": {
+        "value": 1.69,
+        "max": 2.0,
+        "label": "Volume vs 2.0× breakout bar (1.69×)"
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "chart_link": {
+      "type": "Link",
+      "props": {
+        "label": "Chart (GeckoTerminal)",
+        "href": "https://www.geckoterminal.com/base/pools/0x4a9b9e13975d26f4e3e17c655593bb82145dd4452aedafb826d856b817c9cfd4"
+      },
+      "children": []
+    }
+  }
+}
