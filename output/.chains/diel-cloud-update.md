@@ -1,16 +1,8 @@
-**Status: `DIELCLOUD_UPDATE_IN_SYNC`** (report mode, nothing changed)
+*diel-cloud-update - 2026-12-21*
+Synced 9 upstream commits → PR #334
 
-- Upstream is `aeonfun/diel-cloud`. This instance has no fork parent, so I used the default.
-- Upstream HEAD is `ec30820`, which matches the stored baseline. There are 0 commits to pull.
-- Sync PR #328 has already merged. No sync or migrate PR is open.
-- I re-checked the held conflicts against HEAD. The list is unchanged at 2:
-  - `AGENTS.md`: deleted locally. This is the working-tree anomaly that has been open since 08-18.
-  - `.github/README.md`: customized locally.
-- I sent no notification, because an in-sync run carries no new signal.
+Upstream `aeonfun/diel-cloud` is 9 commits ahead. Applied 26 files cleanly, 3 need review.
+X skills now read X only via xAI Grok `x_search` (twitterapi.io shut down); seo-audit gains Search Console page-2 queries; new `keldrin` skill pack; helpers (`notify`, `secretcurl`) are now gitignored upstream.
+Manual: `.github/workflows/diel-cloud.yml` and `messages.yml` (ALL_SECRETS + idle-gate edits, your local customizations), `.github/README.md`.
 
-If you want these two files to stop showing as held, add them to `keep_local` in the state file. Alternatively, restore `AGENTS.md` and reconcile the README.
-
-## Summary
-- **Did:** resolved upstream, compared HEAD to the baseline, ran `plan` (in sync), and appended a log entry to `memory/logs/2026-12-15.md`.
-- **Files modified:** `memory/logs/2026-12-15.md` only.
-- **Follow-up:** decide on `AGENTS.md` and the `.github/README.md` conflict (`keep_local` or restore).
+PR: https://github.com/aeonfun/diel-cloud-aeon/pull/334

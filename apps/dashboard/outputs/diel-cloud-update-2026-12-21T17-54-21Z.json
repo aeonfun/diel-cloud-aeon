@@ -1,0 +1,214 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "diel-cloud-update",
+        "description": "2026-12-21"
+      },
+      "children": [
+        "sync_t",
+        "stats",
+        "sep1",
+        "upstream_t",
+        "review_alert",
+        "sep2",
+        "changes_h",
+        "x_t",
+        "seo_t",
+        "keldrin_t",
+        "helpers_t",
+        "tags",
+        "sep3",
+        "manual_h",
+        "manual_t",
+        "pr_link"
+      ]
+    },
+    "sync_t": {
+      "type": "Text",
+      "props": {
+        "text": "Synced 9 upstream commits → PR #334",
+        "variant": "lead"
+      },
+      "children": []
+    },
+    "stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "stat_commits",
+        "stat_applied",
+        "stat_review"
+      ]
+    },
+    "stat_commits": {
+      "type": "Stat",
+      "props": {
+        "label": "Upstream commits synced",
+        "value": "9"
+      },
+      "children": []
+    },
+    "stat_applied": {
+      "type": "Stat",
+      "props": {
+        "label": "Files applied cleanly",
+        "value": "26"
+      },
+      "children": []
+    },
+    "stat_review": {
+      "type": "Stat",
+      "props": {
+        "label": "Files need review",
+        "value": "3",
+        "trend": "neutral"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "upstream_t": {
+      "type": "Text",
+      "props": {
+        "text": "Upstream `aeonfun/diel-cloud` is 9 commits ahead. Applied 26 files cleanly, 3 need review.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "review_alert": {
+      "type": "Alert",
+      "props": {
+        "title": "Review needed",
+        "message": "3 files need review.",
+        "type": "warning"
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "changes_h": {
+      "type": "Heading",
+      "props": {
+        "text": "Changes",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "x_t": {
+      "type": "Text",
+      "props": {
+        "text": "X skills now read X only via xAI Grok `x_search` (twitterapi.io shut down).",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "seo_t": {
+      "type": "Text",
+      "props": {
+        "text": "seo-audit gains Search Console page-2 queries.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "keldrin_t": {
+      "type": "Text",
+      "props": {
+        "text": "New `keldrin` skill pack.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "helpers_t": {
+      "type": "Text",
+      "props": {
+        "text": "Helpers (`notify`, `secretcurl`) are now gitignored upstream.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "tags": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge_x",
+        "badge_seo",
+        "badge_keldrin"
+      ]
+    },
+    "badge_x": {
+      "type": "Badge",
+      "props": {
+        "text": "x_search",
+        "variant": "outline"
+      },
+      "children": []
+    },
+    "badge_seo": {
+      "type": "Badge",
+      "props": {
+        "text": "seo-audit",
+        "variant": "outline"
+      },
+      "children": []
+    },
+    "badge_keldrin": {
+      "type": "Badge",
+      "props": {
+        "text": "keldrin",
+        "variant": "secondary"
+      },
+      "children": []
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "manual_h": {
+      "type": "Heading",
+      "props": {
+        "text": "Manual",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "manual_t": {
+      "type": "Text",
+      "props": {
+        "text": "`.github/workflows/diel-cloud.yml` and `messages.yml` (ALL_SECRETS + idle-gate edits, your local customizations), `.github/README.md`.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "pr_link": {
+      "type": "Link",
+      "props": {
+        "label": "PR #334: aeonfun/diel-cloud-aeon",
+        "href": "https://github.com/aeonfun/diel-cloud-aeon/pull/334"
+      },
+      "children": []
+    }
+  }
+}
