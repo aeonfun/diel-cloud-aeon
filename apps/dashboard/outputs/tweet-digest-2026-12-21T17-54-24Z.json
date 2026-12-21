@@ -1,0 +1,236 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Tweet Digest: 2026-12-21"
+      },
+      "children": [
+        "theme1",
+        "stack1",
+        "sep1",
+        "theme2",
+        "stack2",
+        "stack3"
+      ]
+    },
+    "theme1": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Benchmarks and research",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "stack1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "tweet1",
+        "stat_rank",
+        "stat_cost",
+        "link1"
+      ]
+    },
+    "tweet1": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Mistral 5 Flash ranks #3 of 70 on aeon-bench for vuln-spotting, with zero refusals and about 57 cents per bug. It is the best non-Chinese open model, and the next one, Amazon's ergo, sits at #16."
+      },
+      "children": []
+    },
+    "stat_rank": {
+      "type": "Stat",
+      "props": {
+        "label": "Rank on aeon-bench (vuln-spotting)",
+        "value": "#3 of 70"
+      },
+      "children": []
+    },
+    "stat_cost": {
+      "type": "Stat",
+      "props": {
+        "label": "Cost per bug",
+        "value": "~57 cents"
+      },
+      "children": []
+    },
+    "link1": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2134984910360477848"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "theme2": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Ecosystem and recap",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "stack2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "tweet2",
+        "products_label",
+        "products",
+        "products_extra",
+        "link2"
+      ]
+    },
+    "tweet2": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Aeon now has a dedicated page on the gg.xyz platform covering seven open-source products and one token: Diel Cloud, soul.md, OpenDia, MiroShark, allbox, x402aff and minitor."
+      },
+      "children": []
+    },
+    "products_label": {
+      "type": "Text",
+      "props": {
+        "text": "Seven open-source products:",
+        "variant": "caption"
+      },
+      "children": []
+    },
+    "products": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "p_diel",
+        "p_soul",
+        "p_opendia",
+        "p_miroshark",
+        "p_allbox",
+        "p_x402aff",
+        "p_minitor"
+      ]
+    },
+    "p_diel": {
+      "type": "Badge",
+      "props": {
+        "text": "Diel Cloud",
+        "variant": "outline"
+      },
+      "children": []
+    },
+    "p_soul": {
+      "type": "Badge",
+      "props": {
+        "text": "soul.md",
+        "variant": "outline"
+      },
+      "children": []
+    },
+    "p_opendia": {
+      "type": "Badge",
+      "props": {
+        "text": "OpenDia",
+        "variant": "outline"
+      },
+      "children": []
+    },
+    "p_miroshark": {
+      "type": "Badge",
+      "props": {
+        "text": "MiroShark",
+        "variant": "outline"
+      },
+      "children": []
+    },
+    "p_allbox": {
+      "type": "Badge",
+      "props": {
+        "text": "allbox",
+        "variant": "outline"
+      },
+      "children": []
+    },
+    "p_x402aff": {
+      "type": "Badge",
+      "props": {
+        "text": "x402aff",
+        "variant": "outline"
+      },
+      "children": []
+    },
+    "p_minitor": {
+      "type": "Badge",
+      "props": {
+        "text": "minitor",
+        "variant": "outline"
+      },
+      "children": []
+    },
+    "products_extra": {
+      "type": "Text",
+      "props": {
+        "text": "Plus one token.",
+        "variant": "muted"
+      },
+      "children": []
+    },
+    "link2": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2133907234853683679"
+      },
+      "children": []
+    },
+    "stack3": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "tweet3",
+        "link3"
+      ]
+    },
+    "tweet3": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Starts a \"Aeon's 2026, one month a day\" recap thread with July."
+      },
+      "children": []
+    },
+    "link3": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2134993182098411778"
+      },
+      "children": []
+    }
+  }
+}
