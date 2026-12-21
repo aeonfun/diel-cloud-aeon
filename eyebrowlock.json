@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T21:58:56.448360894Z",
+  "generatedAt": "2026-12-21T17:53:31.266912272Z",
   "generator": "eyebrow/0.5.6",
   "artifacts": [
     {
@@ -652,17 +652,16 @@
       },
       "capabilities": {
         "network": [
-          "api.twitterapi.io",
           "api.x.ai"
         ]
       },
       "files": [
         {
           "path": "SKILL.md",
-          "hash": "5c68a90ef5bb49854abba2cf82f0b80aeb916c75c04c1dd2f7c63a4a8b90837c"
+          "hash": "70c6636ac8e2e3f02d84f4e35a3c7d1d79ac074a92751460944fe90efc5ad981"
         }
       ],
-      "contentHash": "sha256-cafaef3ee06f438fc368cec6877f706c80ae4c00dcd5fda869ca3a8842f01f67",
+      "contentHash": "sha256-3c2f6ca3548135d45c644899276442a550f03fbbe154cc5e50f35dc8eaf0d521",
       "discoveredFrom": "skills/mention-radar/SKILL.md"
     },
     {
@@ -697,17 +696,16 @@
       },
       "capabilities": {
         "network": [
-          "api.twitterapi.io",
           "api.x.ai"
         ]
       },
       "files": [
         {
           "path": "SKILL.md",
-          "hash": "73eaa14f8f28ddb8f2cf9fe1b810a1b3b3481abb1fc9cdf2822275fd536d9e6a"
+          "hash": "39fab9dc22a8f59aa7de3ba5e8bc2f0f55c261c80105f24fceb86be56177016e"
         }
       ],
-      "contentHash": "sha256-b4b5918b2a14719a0f493a7948c259e1340ad68dbd373110d0be9de6465731b8",
+      "contentHash": "sha256-99af88a2f20ca89aeadf1116b20c480db71bf85876acd204c34bc281d50e773f",
       "discoveredFrom": "skills/tweet-digest/SKILL.md"
     },
     {
@@ -1043,7 +1041,6 @@
         "network": [
           "api.dexscreener.com",
           "api.geckoterminal.com",
-          "api.twitterapi.io",
           "api.x.ai",
           "base-mainnet.g.alchemy.com"
         ]
@@ -1051,10 +1048,10 @@
       "files": [
         {
           "path": "SKILL.md",
-          "hash": "3e30ae9ed109938e79f0aeca9172276dd64710e6f678da8be3b17ca91d5b3413"
+          "hash": "48e24e49d1c9cee60f25e988586fb1c686e1b2ffb477d85829f37fed3cd940d4"
         }
       ],
-      "contentHash": "sha256-4e7edadb9f0d53a0f67a446379168bab8248e2fb7118a27b09f6af3c8fa633a0",
+      "contentHash": "sha256-cf7029065ff79b590c13c943de1f2ef7404dec2a337076a8ddff74d89690c53d",
       "discoveredFrom": "skills/token-report/SKILL.md"
     },
     {
@@ -1206,11 +1203,11 @@
       "files": [
         {
           "path": "SKILL.md",
-          "hash": "f88edf7a052dc50f7cc049042fefd983b994f0f352964e0b7d4323b6b9dfb29e"
+          "hash": "3691dbf0f35c1e4e5d2c9c684571c4401f3b3582e71601f006161a4f7742e2d4"
         },
         {
           "path": "references/checklist.md",
-          "hash": "8f384aa9dcbf2a93384f8bf330eb2a10f66d1384a3375e8cf9f3bf4db87f4312"
+          "hash": "ad1f9f65a4a58411fdea9a75c3b0e4234cfe01c6620ec4e36e400b989ecd8e8e"
         }
       ],
       "findings": [
@@ -1219,12 +1216,12 @@
           "severity": "medium",
           "owasp": "ASK-03",
           "file": "SKILL.md",
-          "line": 200,
+          "line": 219,
           "snippet": "node -e 'const fs=require(\"fs\"),cp=require(\"child_process\"); const [out,date,run,...origins]=process.argv.slice(1);",
           "explanation": "uses a process-execution primitive"
         }
       ],
-      "contentHash": "sha256-33b86cbf67ea551c19268d563d7f076d5e39d7ac99d3cd80f6965052987d17bc",
+      "contentHash": "sha256-7d0ac323226c6453823f1c2e9e6da50bc2f74bd0e8ecf606698030a71c7f4567",
       "discoveredFrom": "skills/seo-audit/SKILL.md"
     },
     {
@@ -2120,17 +2117,16 @@
       },
       "capabilities": {
         "network": [
-          "api.twitterapi.io",
           "api.x.ai"
         ]
       },
       "files": [
         {
           "path": "SKILL.md",
-          "hash": "8c2da202f3834d2f4c2f59b011eca2b62ba845b773ad46d7791b4e60d44c1f61"
+          "hash": "3b5ed6180f3a2d6565763acc1c93eabfb2540dc446fda0da93d416abfab9c18a"
         }
       ],
-      "contentHash": "sha256-45e5de4a888a1247afdd6b1fa4b49915c04ba946c1d071b70e3a96266dc22ca7",
+      "contentHash": "sha256-e24cd5d89e0a2734a3ec97d94f76af28808092a2fe03343ef442bb3d0ab05865",
       "discoveredFrom": "skills/reply-maker/SKILL.md"
     },
     {
@@ -3275,7 +3271,6 @@
       },
       "capabilities": {
         "network": [
-          "api.twitterapi.io",
           "api.x.ai",
           "x.com"
         ]
@@ -3283,10 +3278,10 @@
       "files": [
         {
           "path": "SKILL.md",
-          "hash": "876ec51630fda088a808b8072ec270cd2360a8ef77fca8bbb2863da62ee1b4bf"
+          "hash": "559dc0d4e8b99a6b80cc87d6d384c6052523fe578f49084ac37d0fc594d5d242"
         }
       ],
-      "contentHash": "sha256-62ad7dcb2f09cfcc7ac0ff97be289a9080df97e6dfd91b884df42871c1be7abd",
+      "contentHash": "sha256-c7111d31ac635e7cf7017acbbf51e52cc605880771af0f849c412b842cff06bf",
       "discoveredFrom": "skills/shiplog/SKILL.md"
     },
     {
@@ -3361,7 +3356,6 @@
       },
       "capabilities": {
         "network": [
-          "api.twitterapi.io",
           "api.x.ai",
           "x.com"
         ]
@@ -3369,10 +3363,10 @@
       "files": [
         {
           "path": "SKILL.md",
-          "hash": "d4776892eed1cc6a01ff24dd21887bb4ea9972bee396776bf6ac5944ad94489f"
+          "hash": "aca5bf833e264eb450bd7cd67d612e19dbb5850be33e56bd48c26b29569b1b94"
         }
       ],
-      "contentHash": "sha256-3172d6f25427fefd61c06d2d4b38dc27c92c3f09bd85cccda17c96427e8781df",
+      "contentHash": "sha256-af3d70060d0499f757bb2c426a71fb4361b43df7182f7ecabe6ce109409ba520",
       "discoveredFrom": "skills/write-tweet/SKILL.md"
     },
     {
@@ -3609,7 +3603,6 @@
       },
       "capabilities": {
         "network": [
-          "api.twitterapi.io",
           "api.x.ai",
           "x.com"
         ]
@@ -3617,10 +3610,10 @@
       "files": [
         {
           "path": "SKILL.md",
-          "hash": "1d5afacf36f217ea67b63a7c72d80a36e4069326d11434e4b41ca9c7e2803a48"
+          "hash": "1e086e2965d8879b8df9e141a35624b8d1b581cd727c92802679f2984080ef1d"
         }
       ],
-      "contentHash": "sha256-392810dfb9d534825cc01f5338ac26cbd2cbba933ce3addb8b8446df0ee80469",
+      "contentHash": "sha256-bc27b7a7dd316c83d1d2754d3019f204733a597d63eacc425b7db1f2b73d3266",
       "discoveredFrom": "skills/fetch-tweets/SKILL.md"
     },
     {
