@@ -1,10 +1,10 @@
 {
   "skill": "holdings",
-  "last_analyzed": "2026-12-15T22:31:57Z",
+  "last_analyzed": "2026-12-21T17:53:39Z",
   "quality_score": 4,
-  "assessment": "Meets the holdings job: amount, % of supply, and honest 'building' growth windows with no dollar value, with sources stated and the wallet-set change correctly explained. Per-wallet figures reconcile to the total within rounding, but the balances can't be verified from the output alone.",
+  "assessment": "Delivers the required holdings fields (amount, % supply, 7d change, 30d marked building) with consistent arithmetic across wallets and percentages, states sources, and omits dollar value. Minor issue: the 7d window is compared against a 2026-12-15 snapshot, which is 6 days back, not 7.",
   "flags": [],
-  "avg_score": 3.59,
+  "avg_score": 3.61,
   "history": [
     {
       "date": "2026-07-30",
@@ -110,6 +110,12 @@
       "date": "2026-12-15",
       "score": 4,
       "ts": "2026-12-15T22:31:57Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-21",
+      "score": 4,
+      "ts": "2026-12-21T17:53:39Z",
       "harness": "claude"
     }
   ]
