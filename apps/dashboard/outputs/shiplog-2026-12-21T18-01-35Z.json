@@ -1,0 +1,144 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "aeon shiplog ⭐ dec 15 → 21"
+      },
+      "children": [
+        "prs",
+        "sep1",
+        "bytesHeading",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "sep2",
+        "tractionHeading",
+        "stat1",
+        "stat2",
+        "sep3",
+        "xAlert",
+        "link"
+      ]
+    },
+    "prs": {
+      "type": "Text",
+      "props": {
+        "text": "100+ PRs merged across the stack (search capped at 100).",
+        "variant": "lead"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "bytesHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "the bytes",
+        "level": "h3"
+      }
+    },
+    "b1": {
+      "type": "Text",
+      "props": {
+        "text": "X reads now go through Grok x_search only. twitterapi.io shut down, so every X skill got rewired & the old key is gone from the allowlists. @aeonframework",
+        "variant": "body"
+      }
+    },
+    "b2": {
+      "type": "Text",
+      "props": {
+        "text": "verify-secret-egress takes a reviewed baseline. known-good egress stays quiet, new egress doesn't.",
+        "variant": "body"
+      }
+    },
+    "b3": {
+      "type": "Text",
+      "props": {
+        "text": "diel-cloud-update stops flagging a restored file as a conflict",
+        "variant": "body"
+      }
+    },
+    "b4": {
+      "type": "Text",
+      "props": {
+        "text": "keldrin community pack: tokenized stocks on Base",
+        "variant": "body"
+      }
+    },
+    "b5": {
+      "type": "Text",
+      "props": {
+        "text": "aeon.fun: a page for every product, /diel redesign, new Diel tagline",
+        "variant": "body"
+      }
+    },
+    "b6": {
+      "type": "Text",
+      "props": {
+        "text": "allbox: Windows Server boxes on Azure",
+        "variant": "body"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "tractionHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "traction",
+        "level": "h3"
+      }
+    },
+    "stat1": {
+      "type": "Stat",
+      "props": {
+        "label": "diel-cloud ⭐",
+        "value": "808",
+        "delta": "+1 this window",
+        "trend": "up"
+      }
+    },
+    "stat2": {
+      "type": "Stat",
+      "props": {
+        "label": "MiroShark 🦈",
+        "value": "1506",
+        "delta": "+1",
+        "trend": "up"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "xAlert": {
+      "type": "Alert",
+      "props": {
+        "title": "X data unavailable",
+        "message": "X data unavailable this run (Grok x_search timeout).",
+        "type": "warning"
+      }
+    },
+    "link": {
+      "type": "Link",
+      "props": {
+        "label": "⭐ Full shiplog article",
+        "href": "https://github.com/aeonfun/diel-cloud-aeon/blob/main/output/articles/shiplog-2026-12-21.md"
+      }
+    }
+  }
+}

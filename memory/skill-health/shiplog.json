@@ -1,10 +1,10 @@
 {
   "skill": "shiplog",
-  "last_analyzed": "2026-12-15T22:22:14Z",
-  "quality_score": 3,
-  "assessment": "Substantive, well-structured shiplog with honest gaps (page-limited counts, unrefetched repos, agent downtime) and sourced PRs, stars, and X posts. It loses points for public copy that overclaims beyond the article: 'fixed upstream' for the Prometheus bug, 'CI tokens read-only' where the article says least-privilege, and 'one day' for a multi-day rename sweep.",
+  "last_analyzed": "2026-12-21T18:01:35Z",
+  "quality_score": 4,
+  "assessment": "Substantive, well-structured shiplog with per-repo PR counts that sum to the stated 100, star deltas from a prior snapshot, and honest gaps (X unavailable, stale SKILL.md). Minor issue: the ready-to-post copy says \"100+ PRs\" even though the search was capped at 100.",
   "flags": [],
-  "avg_score": 3.78,
+  "avg_score": 3.79,
   "history": [
     {
       "date": "2026-06-15",
@@ -126,6 +126,12 @@
       "date": "2026-12-15",
       "score": 3,
       "ts": "2026-12-15T22:22:14Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-21",
+      "score": 4,
+      "ts": "2026-12-21T18:01:35Z",
       "harness": "claude"
     }
   ]
