@@ -1,10 +1,10 @@
 {
   "skill": "changelog",
-  "last_analyzed": "2026-12-15T22:22:12Z",
+  "last_analyzed": "2026-12-21T17:54:25Z",
   "quality_score": 4,
-  "assessment": "Well-structured, substantive changelog across four repos with PR links, and its per-category counts reconcile with the bullets; the links and figures cannot be checked from the output alone, so it falls short of 5.",
+  "assessment": "Substantive, well-structured changelog run with specific PR links and honest disclosure of skipped build/lint, but the stated 28 PRs does not match the listed ranges (#1450, #1455, #1468, #1473-#1498 imply 29 unless some numbers are non-PRs), a small count inconsistency.",
   "flags": [],
-  "avg_score": 3.25,
+  "avg_score": 3.29,
   "history": [
     {
       "date": "2026-07-27",
@@ -102,6 +102,12 @@
       "date": "2026-12-15",
       "score": 4,
       "ts": "2026-12-15T22:22:12Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-21",
+      "score": 4,
+      "ts": "2026-12-21T17:54:25Z",
       "harness": "claude"
     }
   ]

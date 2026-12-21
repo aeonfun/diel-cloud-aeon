@@ -1,0 +1,95 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Changelog",
+        "description": "push-to · 2026-12-21"
+      },
+      "children": [
+        "heading",
+        "sep1",
+        "repo",
+        "stat",
+        "sep2",
+        "entry",
+        "status",
+        "story",
+        "link"
+      ]
+    },
+    "heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Changelog (push-to) - 2026-12-21",
+        "level": "h2"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "repo": {
+      "type": "Text",
+      "props": {
+        "text": "aeonfun/diel-cloud → aeonfun/aeon-website",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "stat": {
+      "type": "Stat",
+      "props": {
+        "label": "New PRs",
+        "value": "28"
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "entry": {
+      "type": "Text",
+      "props": {
+        "text": "Changelog entry: \"Diel Cloud rename, qwen harness, Grok-only X\"",
+        "variant": "lead"
+      },
+      "children": []
+    },
+    "status": {
+      "type": "Badge",
+      "props": {
+        "text": "Draft PR #966",
+        "variant": "secondary"
+      },
+      "children": []
+    },
+    "story": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Diel Cloud rename, qwen harness, Grok-only X (draft PR #966)",
+        "href": "https://github.com/aeonfun/aeon-website/pull/966",
+        "source": "aeonfun/aeon-website"
+      },
+      "children": []
+    },
+    "link": {
+      "type": "Link",
+      "props": {
+        "label": "🔗 View PR #966",
+        "href": "https://github.com/aeonfun/aeon-website/pull/966"
+      },
+      "children": []
+    }
+  }
+}
