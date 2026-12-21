@@ -213,13 +213,13 @@
   },
   "changelog": {
     "last_dispatch": "2026-12-21T17:52:42Z",
-    "last_status": "dispatched",
-    "last_success": "2026-12-15T22:22:14Z",
-    "total_runs": 25,
-    "total_successes": 20,
+    "last_status": "success",
+    "last_success": "2026-12-21T17:54:36Z",
+    "total_runs": 26,
+    "total_successes": 21,
     "total_failures": 5,
     "consecutive_failures": 0,
-    "success_rate": 0.8,
+    "success_rate": 0.81,
     "last_quality_score": 4,
     "last_failed": "2026-10-19T19:16:53Z",
     "last_error": null
