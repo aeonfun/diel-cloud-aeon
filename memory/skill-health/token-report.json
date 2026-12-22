@@ -1,17 +1,11 @@
 {
   "skill": "token-report",
-  "last_analyzed": "2026-12-21T07:55:27Z",
+  "last_analyzed": "2026-12-22T07:03:35Z",
   "quality_score": 4,
-  "assessment": "Substantive, well-structured price report with a per-source list, fetch times, and endpoints; the key arithmetic checks out (+31.6% price, 1.69x volume, 1.15 buy/sell ratio), but the raw API data and X post metrics could not be independently verified from the output alone.",
+  "assessment": "Substantive, well-sourced token report whose figures reconcile arithmetically (price, liquidity, buy/sell ratio, and 7d/30d changes all check out) with timestamped endpoints; minor overreach in calling buy counts 'retail' flow.",
   "flags": [],
-  "avg_score": 3.43,
+  "avg_score": 3.5,
   "history": [
-    {
-      "date": "2026-10-26",
-      "score": 2,
-      "ts": "2026-10-26T09:05:58Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-27",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-12-21",
       "score": 4,
       "ts": "2026-12-21T07:55:27Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-22",
+      "score": 4,
+      "ts": "2026-12-22T07:03:35Z",
       "harness": "claude"
     }
   ]
