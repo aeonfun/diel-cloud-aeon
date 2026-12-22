@@ -1,8 +1,9 @@
-*Tweet Digest: 2026-12-21*
+*Tweet Digest: 2026-12-22*
 
-*Theme: Benchmarks and research*
-@aeonframework: Mistral 5 Flash ranks #3 of 70 on aeon-bench for vuln-spotting, with zero refusals and about 57 cents per bug. It is the best non-Chinese open model, and the next one, Amazon's ergo, sits at #16. - [link](https://x.com/aeonframework/status/2134984910360477848)
+*Theme: Security research*
+@aeonframework: Ep. 11 of Aeon VulnScanning covers a 14-year-old Shiny bug that let a visitor read any file the app could read, plus 3 projects and 4 bugs in total - [link](https://x.com/aeonframework/status/2135397455814688887)
+@aeonframework: Calls it another meaningful piece of internet infra being secured by their agents - [link](https://x.com/aeonframework/status/2135424347233824984)
 
-*Theme: Ecosystem and recap*
-@aeonframework: Aeon now has a dedicated page on the gg.xyz platform covering seven open-source products and one token: Diel Cloud, soul.md, OpenDia, MiroShark, allbox, x402aff and minitor. - [link](https://x.com/aeonframework/status/2133907234853683679)
-@aeonframework: Starts a "Aeon's 2026, one month a day" recap thread with July. - [link](https://x.com/aeonframework/status/2134993182098411778)
+*Theme: aeon-bench and product*
+@aeonframework: Meta's Muse Glimmer is the best American open-source model for security on aeon-bench, which now has dedicated model sections - [link](https://x.com/aeonframework/status/2135359032231858562)
+@aeonframework: Daily product spotlight, today's pick is Diel Agents - [link](https://x.com/aeonframework/status/2135348740676309122)

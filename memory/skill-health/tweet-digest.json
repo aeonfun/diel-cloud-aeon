@@ -1,17 +1,13 @@
 {
   "skill": "tweet-digest",
-  "last_analyzed": "2026-12-21T17:54:24Z",
-  "quality_score": 3,
-  "assessment": "Accurate-looking, source-linked digest of three recent @aeonframework tweets grouped by theme, but it covers a single account and cannot be checked against the live tweets from this output alone.",
-  "flags": [],
+  "last_analyzed": "2026-12-22T20:52:06Z",
+  "quality_score": 2,
+  "assessment": "Correctly formatted and grouped with links, but the specific claims (episode number, bug details, a named model, and exact status IDs) cannot be checked against X from this output, and the digest gives no fetch window or account list to show it came from a real pull.",
+  "flags": [
+    "unverifiable_claim"
+  ],
   "avg_score": 2.43,
   "history": [
-    {
-      "date": "2026-10-24",
-      "score": 2,
-      "ts": "2026-10-24T18:36:20Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-25",
       "score": 2,
@@ -184,6 +180,12 @@
       "date": "2026-12-21",
       "score": 3,
       "ts": "2026-12-21T17:54:24Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-22",
+      "score": 2,
+      "ts": "2026-12-22T20:52:06Z",
       "harness": "claude"
     }
   ]

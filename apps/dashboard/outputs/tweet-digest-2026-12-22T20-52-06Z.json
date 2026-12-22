@@ -1,0 +1,136 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Tweet Digest: 2026-12-22"
+      },
+      "children": [
+        "theme1",
+        "sep1",
+        "theme2"
+      ]
+    },
+    "theme1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h-security",
+        "tw1",
+        "link1",
+        "tw2",
+        "link2"
+      ]
+    },
+    "h-security": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Security research",
+        "level": "h2"
+      },
+      "children": []
+    },
+    "tw1": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Ep. 11 of Aeon VulnScanning covers a 14-year-old Shiny bug that let a visitor read any file the app could read, plus 3 projects and 4 bugs in total"
+      },
+      "children": []
+    },
+    "link1": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2135397455814688887"
+      },
+      "children": []
+    },
+    "tw2": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Calls it another meaningful piece of internet infra being secured by their agents"
+      },
+      "children": []
+    },
+    "link2": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2135424347233824984"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "theme2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h-bench",
+        "tw3",
+        "link3",
+        "tw4",
+        "link4"
+      ]
+    },
+    "h-bench": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: aeon-bench and product",
+        "level": "h2"
+      },
+      "children": []
+    },
+    "tw3": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Meta's Muse Glimmer is the best American open-source model for security on aeon-bench, which now has dedicated model sections"
+      },
+      "children": []
+    },
+    "link3": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2135359032231858562"
+      },
+      "children": []
+    },
+    "tw4": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Daily product spotlight, today's pick is Diel Agents"
+      },
+      "children": []
+    },
+    "link4": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2135348740676309122"
+      },
+      "children": []
+    }
+  }
+}
