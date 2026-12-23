@@ -38,7 +38,19 @@ One Bash call per repo, with the repo written in literally (never a `for` loop o
 ```bash
 gh api repos/owner/repo --jq '{stargazers_count, forks_count, subscribers_count}'
 ```
-If this call returns non-2xx (404, 403, rate limit), record `source=fail` with the reason and continue to the next repo. Do **not** abort the batch.
+If this call returns a 4xx (404, 403, rate limit), record `source=fail` with the reason and continue to the next repo. Do **not** abort the batch.
+
+**On a 5xx (`HTTP 502`, `503`, `504`), retry later.** GitHub blips usually pass within a minute or two, so never give up on the first error:
+1. Note the repo as pending and finish the list.
+2. Wait 60 seconds, as its own Bash call (the run refuses a bare `sleep`):
+   ```bash
+   python3 -c "import time; time.sleep(60)"
+   ```
+3. Repeat the failed call for the pending repos only. Do steps 2 and 3 at most **2 rounds** per run.
+
+A repo that still answers 5xx after round 2 is `source=fail` with `http-<code>`. The same rule covers a 5xx in steps 3 and 4 (after the step 4 fallback failed too), out of the same 2 rounds.
+
+**If every watched repo ends as `source=fail`,** skip steps 5 to 7: there is no data, so it is not `QUIET`. Log each repo as FAILED (step 8), add the line `- REPO_PULSE_ERROR: all N repos failed (<reason>)`, send one `./notify` with that same line, and make it the first line of your final message. Never print `REPO_PULSE_QUIET` for such a run.
 
 ### 3. Fetch recent events — primary input
 
@@ -218,7 +230,7 @@ If the repo lookup failed, log:
 - `gh api` handles auth internally; prefer it over curl.
 - `gh api users/{login}` (the profile lookups in step 5) is a public endpoint — budgeted at **24 lookups per run total across all watched repos** to stay well inside the authenticated rate limit. A single failed lookup degrades to a bare handle; it never aborts the run.
 - `/repos/{owner}/{repo}/traffic/*` endpoints require **admin** permission and return 403 for the default workflow `GITHUB_TOKEN`. Do **not** attempt them from this skill.
-- If `gh api` fails on one repo, log the failure and continue — never abort the whole batch.
+- If `gh api` fails on one repo (a 5xx only after the step 2 retries), log the failure and continue — never abort the whole batch.
 
 ## Constraints
 

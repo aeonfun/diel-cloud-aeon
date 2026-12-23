@@ -1295,10 +1295,10 @@
       "files": [
         {
           "path": "SKILL.md",
-          "hash": "8a2b485873ae4027f3f1e3ec51d9f884e8748679796dec929a802f7b66ed4a3c"
+          "hash": "d5d09d6dcd550b3c8edbfe8b9e503d90945cc08309e1473e82e23191e2ff1a13"
         }
       ],
-      "contentHash": "sha256-114051cae8cedc9f4f172707d2e181364dc53d28d18d7d500c6df78c41d948f3",
+      "contentHash": "sha256-6852642004164695d8b604873fa47e025b1d87d36815ecc5ce90ad3506dc7b97",
       "discoveredFrom": "skills/repo-pulse/SKILL.md"
     },
     {
