@@ -1,9 +1,8 @@
-*Tweet Digest: 2026-12-22*
+*Tweet Digest: 2026-12-23*
 
-*Theme: Security research*
-@aeonframework: Ep. 11 of Aeon VulnScanning covers a 14-year-old Shiny bug that let a visitor read any file the app could read, plus 3 projects and 4 bugs in total - [link](https://x.com/aeonframework/status/2135397455814688887)
-@aeonframework: Calls it another meaningful piece of internet infra being secured by their agents - [link](https://x.com/aeonframework/status/2135424347233824984)
+*Theme: Product spotlight and retrospective*
+@aeonframework: Daily product spotlight continues, today's pick is Soul.md - [link](https://x.com/aeonframework/status/2135732655501041940)
+@aeonframework: "Aeon's 2026, one month a day" series reaches August - [link](https://x.com/aeonframework/status/2135382350100091212)
 
-*Theme: aeon-bench and product*
-@aeonframework: Meta's Muse Glimmer is the best American open-source model for security on aeon-bench, which now has dedicated model sections - [link](https://x.com/aeonframework/status/2135359032231858562)
-@aeonframework: Daily product spotlight, today's pick is Diel Agents - [link](https://x.com/aeonframework/status/2135348740676309122)
+*Theme: Ecosystem*
+@aeonframework: Reminder to swap your @miroshark_ tokens now - [link](https://x.com/aeonframework/status/2135757756527223198)

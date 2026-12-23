@@ -1,19 +1,11 @@
 {
   "skill": "tweet-digest",
-  "last_analyzed": "2026-12-22T20:52:06Z",
-  "quality_score": 2,
-  "assessment": "Correctly formatted and grouped with links, but the specific claims (episode number, bug details, a named model, and exact status IDs) cannot be checked against X from this output, and the digest gives no fetch window or account list to show it came from a real pull.",
-  "flags": [
-    "unverifiable_claim"
-  ],
-  "avg_score": 2.43,
+  "last_analyzed": "2026-12-23T21:19:31Z",
+  "quality_score": 3,
+  "assessment": "Completes the account-digest job with three dated, linked tweets grouped by theme, but it is thin, gives no engagement or fuller content, and the output alone cannot confirm the links or quotes were fetched.",
+  "flags": [],
+  "avg_score": 2.47,
   "history": [
-    {
-      "date": "2026-10-25",
-      "score": 2,
-      "ts": "2026-10-25T19:11:34Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-26",
       "score": 3,
@@ -186,6 +178,12 @@
       "date": "2026-12-22",
       "score": 2,
       "ts": "2026-12-22T20:52:06Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-23",
+      "score": 3,
+      "ts": "2026-12-23T21:19:31Z",
       "harness": "claude"
     }
   ]
