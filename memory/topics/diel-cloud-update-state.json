@@ -1,22 +1,39 @@
 {
-  "baseline_sha": "ec30820d9e9cad499d17618e5d5b5e33cb0137b3",
+  "baseline_sha": "8597ffa56dffa2b10af0da401fd2f0d9cb95f60e",
   "upstream": "aeonfun/diel-cloud",
-  "last_run": "2026-12-15",
-  "last_pr": "https://github.com/aeonfun/diel-cloud-aeon/pull/328",
+  "last_run": "2026-12-21",
+  "last_pr": "https://github.com/aeonfun/diel-cloud-aeon/pull/334",
   "applied": {
-    "added": 3,
-    "updated": 49,
-    "merged": 2,
-    "deleted": 0
+    "added": 1,
+    "updated": 23,
+    "merged": 0,
+    "deleted": 2
   },
   "pending_conflicts": [
+    {
+      "path": ".github/workflows/diel-cloud.yml",
+      "reason": "operator-customized",
+      "upstream_commits": [
+        "8597ffa",
+        "0491d8f",
+        "6bf31d1",
+        "b56c6e3"
+      ]
+    },
+    {
+      "path": ".github/workflows/messages.yml",
+      "reason": "operator-customized",
+      "upstream_commits": [
+        "8597ffa",
+        "6bf31d1"
+      ]
+    },
     {
       "path": ".github/README.md",
       "reason": "operator-customized",
       "upstream_commits": [
-        "56cc3a3",
-        "f00d7e0",
-        "f9e86dd"
+        "0491d8f",
+        "cb7bbbc"
       ]
     },
     {
