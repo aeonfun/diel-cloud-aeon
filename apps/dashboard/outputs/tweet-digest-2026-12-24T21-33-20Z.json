@@ -1,0 +1,133 @@
+{
+  "root": "root_card",
+  "state": {},
+  "elements": {
+    "root_card": {
+      "type": "Card",
+      "props": {
+        "title": "Tweet Digest: 2026-12-24"
+      },
+      "children": [
+        "theme1_heading",
+        "tweet1",
+        "tweet1_link",
+        "tweet2",
+        "tweet2_link",
+        "sep1",
+        "theme2_heading",
+        "tweet3",
+        "tweet3_link",
+        "sep2",
+        "theme3_heading",
+        "tweet4",
+        "tweet4_link"
+      ]
+    },
+    "theme1_heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Year-end recap",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "tweet1": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Aeon went from one repo in March to eight products, citing 214 fixes, 26 CVEs and agents running inside ChatGPT and Claude; the original repo is now named Diel Cloud (figures are the tweet's own claims)"
+      },
+      "children": []
+    },
+    "tweet1_link": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2136035068866970038"
+      },
+      "children": []
+    },
+    "tweet2": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "\"One month a day\" 2026 retrospective series continues with September"
+      },
+      "children": []
+    },
+    "tweet2_link": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2135728915003986076"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "theme2_heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Security fixes",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "tweet3": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "OpenCart's checkout validated a coupon before marking it used, so concurrent orders could reuse it, and store credit went from 50 to -430 in testing; fixed in 4.1 and 4.2"
+      },
+      "children": []
+    },
+    "tweet3_link": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2136074977686274112"
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "theme3_heading": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Product spotlight",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "tweet4": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Daily product spotlight picks OpenDia"
+      },
+      "children": []
+    },
+    "tweet4_link": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2136070588095500501"
+      },
+      "children": []
+    }
+  }
+}
