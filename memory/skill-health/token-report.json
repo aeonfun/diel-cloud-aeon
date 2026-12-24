@@ -1,17 +1,11 @@
 {
   "skill": "token-report",
-  "last_analyzed": "2026-12-23T07:52:35Z",
+  "last_analyzed": "2026-12-24T08:49:06Z",
   "quality_score": 4,
-  "assessment": "Substantive, well-structured price/volume/liquidity report with timestamped API sources, and the derived figures (7d +41.3%, volume 0.31x, buy/sell 0.80) check out arithmetically; social claims rest on a cited x_search call and are less independently verifiable.",
+  "assessment": "Substantive, well-sourced price report whose arithmetic checks out (7d +24.3%, buy/sell 0.98, volume 0.40x) and whose endpoints, fetch times, and prior-value provenance are traceable; minor imprecision in the 30d figure and a thin social section keep it from a 5.",
   "flags": [],
-  "avg_score": 3.57,
+  "avg_score": 3.6,
   "history": [
-    {
-      "date": "2026-10-28",
-      "score": 3,
-      "ts": "2026-10-28T11:41:13Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-29",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-12-23",
       "score": 4,
       "ts": "2026-12-23T07:52:35Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-24",
+      "score": 4,
+      "ts": "2026-12-24T08:49:06Z",
       "harness": "claude"
     }
   ]
