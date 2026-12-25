@@ -1,17 +1,11 @@
 {
   "skill": "tweet-digest",
-  "last_analyzed": "2026-12-24T21:33:20Z",
+  "last_analyzed": "2026-12-25T21:37:40Z",
   "quality_score": 3,
-  "assessment": "Completes the account-digest job with themed, attributed tweet summaries and links, and hedges the tweet's self-reported figures; it is thin, with one-line entries and a spotlight item that says little beyond its title.",
+  "assessment": "Minimal but plausible: one dated tweet with a status link whose ID timestamp falls near 2026-12-25, with no fabricated specifics, though the digest covers a single account and offers little synthesis.",
   "flags": [],
-  "avg_score": 2.47,
+  "avg_score": 2.5,
   "history": [
-    {
-      "date": "2026-10-27",
-      "score": 2,
-      "ts": "2026-10-27T20:43:53Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-28",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-12-24",
       "score": 3,
       "ts": "2026-12-24T21:33:20Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-25",
+      "score": 3,
+      "ts": "2026-12-25T21:37:40Z",
       "harness": "claude"
     }
   ]
