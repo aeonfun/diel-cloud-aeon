@@ -1,8 +1,8 @@
-*$AEON: SLIDING*
+*$AEON: CONSOLIDATING*
 
-Price down 3.9% over 24h on 0.40x of the 7d average volume, so this is thin selling. Whale sells lead buys 11 to 7.
+Price +2.4% over 24h, inside the 3% band, on 0.47× the 7-day average volume.
 
-Price $0.00003797 (-3.9% 24h) | Liq $495.5K (-1.3% since last report) | Vol $58.8K (0.40× 7d)
-Buys/Sells 123/125 (ratio 0.98) | Whales: 18
+Price $0.00003884 (+2.4% 24h) | Liq $507.3K (+2.4% since last report) | Vol $63.4K (0.47× 7d)
+Buys/Sells 105/136 (ratio 0.77) | Whales: 13
 
 Chart: https://www.geckoterminal.com/base/pools/0x4a9b9e13975d26f4e3e17c655593bb82145dd4452aedafb826d856b817c9cfd4
