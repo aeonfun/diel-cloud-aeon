@@ -1,17 +1,11 @@
 {
   "skill": "token-report",
-  "last_analyzed": "2026-12-25T08:58:34Z",
+  "last_analyzed": "2026-12-26T08:38:03Z",
   "quality_score": 4,
-  "assessment": "Substantive, well-structured 24h token report whose arithmetic checks out (7d +21.1%, 30d +45.3%, buy/sell ratio 0.77, whale split 8+5=13), with timestamped sources and listed endpoints; minor wording issues and a mostly templated analysis keep it from a 5.",
+  "assessment": "Substantive, well-sourced report with timestamped API sources, and its derived figures (24h change, volume ratio, buy/sell ratio, 7d and 30d trends, liquidity change) check out against the stated inputs; external social and whale data cannot be independently verified here, so it stops short of 5.",
   "flags": [],
-  "avg_score": 3.67,
+  "avg_score": 3.73,
   "history": [
-    {
-      "date": "2026-10-30",
-      "score": 2,
-      "ts": "2026-10-30T10:59:55Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-31",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-12-25",
       "score": 4,
       "ts": "2026-12-25T08:58:34Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-26",
+      "score": 4,
+      "ts": "2026-12-26T08:38:03Z",
       "harness": "claude"
     }
   ]

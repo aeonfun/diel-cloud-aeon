@@ -1,0 +1,140 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "token-report"
+      },
+      "children": [
+        "headline",
+        "summary",
+        "thin_alert",
+        "sep1",
+        "grid",
+        "buyback",
+        "sep2",
+        "chart_link"
+      ]
+    },
+    "headline": {
+      "type": "Heading",
+      "props": {
+        "text": "$AEON: RALLYING",
+        "level": "h2"
+      },
+      "children": []
+    },
+    "summary": {
+      "type": "Text",
+      "props": {
+        "text": "+20.5% in 24h, but on 0.56× the 7d average volume (thin). Buys outran sells 149/91 and a $13.5K Christmas buyback was announced.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "thin_alert": {
+      "type": "Alert",
+      "props": {
+        "title": "Thin volume",
+        "message": "Volume is 0.56× the 7d average.",
+        "type": "warning"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "grid": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "stat_price",
+        "stat_liq",
+        "stat_vol",
+        "stat_buys",
+        "stat_whales"
+      ]
+    },
+    "stat_price": {
+      "type": "Stat",
+      "props": {
+        "label": "Price",
+        "value": "$0.00004679",
+        "delta": "+20.5% 24h",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_liq": {
+      "type": "Stat",
+      "props": {
+        "label": "Liquidity",
+        "value": "$555.4K",
+        "delta": "+9.5% since last report",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_vol": {
+      "type": "Stat",
+      "props": {
+        "label": "Volume",
+        "value": "$71.7K",
+        "delta": "0.56× 7d average",
+        "trend": "down"
+      },
+      "children": []
+    },
+    "stat_buys": {
+      "type": "Stat",
+      "props": {
+        "label": "Buys/Sells",
+        "value": "149/91",
+        "delta": "ratio 1.64",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_whales": {
+      "type": "Stat",
+      "props": {
+        "label": "Whales",
+        "value": "16"
+      },
+      "children": []
+    },
+    "buyback": {
+      "type": "Alert",
+      "props": {
+        "title": "Buyback announced",
+        "message": "A $13.5K Christmas buyback was announced.",
+        "type": "info"
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "chart_link": {
+      "type": "Link",
+      "props": {
+        "label": "Chart: GeckoTerminal (Base pool)",
+        "href": "https://www.geckoterminal.com/base/pools/0x4a9b9e13975d26f4e3e17c655593bb82145dd4452aedafb826d856b817c9cfd4"
+      },
+      "children": []
+    }
+  }
+}
