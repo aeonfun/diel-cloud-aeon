@@ -1,0 +1,202 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Tweet Digest: 2026-12-27"
+      },
+      "children": [
+        "theme1",
+        "stack1",
+        "stack2",
+        "stack3",
+        "sep1",
+        "theme2",
+        "stack4",
+        "stack5",
+        "sep2",
+        "disclaimer"
+      ]
+    },
+    "theme1": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Year-end recap",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "stack1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "tw1",
+        "link1"
+      ]
+    },
+    "tw1": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "\"Aeon's 2026, one month a day\", November installment of the recap thread"
+      },
+      "children": []
+    },
+    "link1": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2137111254187545071"
+      },
+      "children": []
+    },
+    "stack2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "tw2",
+        "link2"
+      ]
+    },
+    "tw2": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Says it went from one open-source repo in March to eight products, claiming 7.6M GitHub stars across 151 products, 214 fixes and 26 CVEs"
+      },
+      "children": []
+    },
+    "link2": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2137106220234486080"
+      },
+      "children": []
+    },
+    "stack3": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "tw3",
+        "link3"
+      ]
+    },
+    "tw3": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Says the MiroShark to Aeon migration is complete, with about 900M AEON distributed and $13,500 of AEON bought back"
+      },
+      "children": []
+    },
+    "link3": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2137106223397032381"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "theme2": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Security and benchmarks",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "stack4": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "tw4",
+        "link4"
+      ]
+    },
+    "tw4": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Says 1 of 20 CVEs published on Dec 23 came from the swarm, more than Google, Dell, Asus and Linux combined that day"
+      },
+      "children": []
+    },
+    "link4": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2137106212391211183"
+      },
+      "children": []
+    },
+    "stack5": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "tw5",
+        "link5"
+      ]
+    },
+    "tw5": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Says Anthropic took #1 and #2 on aeon-bench; Opus 5.6 was #1 of 70 with 21 of 32 bugs and Sonnet 5.6 was #2 at $1.65 per bug"
+      },
+      "children": []
+    },
+    "link5": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2137106214852915627"
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "disclaimer": {
+      "type": "Text",
+      "props": {
+        "text": "Figures are as stated in the tweets, not independently verified.",
+        "variant": "muted"
+      },
+      "children": []
+    }
+  }
+}
