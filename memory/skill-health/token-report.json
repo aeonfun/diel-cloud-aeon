@@ -1,17 +1,11 @@
 {
   "skill": "token-report",
-  "last_analyzed": "2026-12-26T08:38:03Z",
+  "last_analyzed": "2026-12-27T10:11:55Z",
   "quality_score": 4,
-  "assessment": "Substantive, well-sourced report with timestamped API sources, and its derived figures (24h change, volume ratio, buy/sell ratio, 7d and 30d trends, liquidity change) check out against the stated inputs; external social and whale data cannot be independently verified here, so it stops short of 5.",
+  "assessment": "Substantive, well-structured report whose figures are internally consistent (24h, 7d, 30d, liquidity and volume deltas recompute correctly from the stated values), with timestamped sources and clearly marked unverified social claims; not a 5 because the raw data itself could not be checked and the social section is thin.",
   "flags": [],
-  "avg_score": 3.73,
+  "avg_score": 3.8,
   "history": [
-    {
-      "date": "2026-10-31",
-      "score": 2,
-      "ts": "2026-10-31T06:48:09Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-01",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-12-26",
       "score": 4,
       "ts": "2026-12-26T08:38:03Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-27",
+      "score": 4,
+      "ts": "2026-12-27T10:11:55Z",
       "harness": "claude"
     }
   ]
