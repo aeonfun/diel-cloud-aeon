@@ -1,17 +1,11 @@
 {
   "skill": "token-report",
-  "last_analyzed": "2026-12-27T10:11:55Z",
+  "last_analyzed": "2026-12-28T09:45:36Z",
   "quality_score": 4,
-  "assessment": "Substantive, well-structured report whose figures are internally consistent (24h, 7d, 30d, liquidity and volume deltas recompute correctly from the stated values), with timestamped sources and clearly marked unverified social claims; not a 5 because the raw data itself could not be checked and the social section is thin.",
+  "assessment": "Substantive, well-structured price report with timestamped API sources; the arithmetic checks out (-10.6% 24h, -35.1% vs 12-21, 1.11 buy/sell ratio), but a few trend phrases are vague and the X post metrics can't be independently verified.",
   "flags": [],
-  "avg_score": 3.8,
+  "avg_score": 3.87,
   "history": [
-    {
-      "date": "2026-11-01",
-      "score": 2,
-      "ts": "2026-11-01T12:43:15Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-02",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-12-27",
       "score": 4,
       "ts": "2026-12-27T10:11:55Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-28",
+      "score": 4,
+      "ts": "2026-12-28T09:45:36Z",
       "harness": "claude"
     }
   ]
