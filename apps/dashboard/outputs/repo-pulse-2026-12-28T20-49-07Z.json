@@ -1,0 +1,1115 @@
+{
+  "root": "root",
+  "state": {},
+  "elements": {
+    "root": {
+      "type": "Card",
+      "props": {
+        "title": "Repo Pulse - ACTIVE",
+        "description": "Repo Pulse - 2026-12-28 - [ACTIVE]"
+      },
+      "children": [
+        "status",
+        "h_date",
+        "table_main",
+        "note_deltas",
+        "sep_a",
+        "soul_sec",
+        "sep_b",
+        "mir_sec",
+        "sep_c",
+        "op_sec",
+        "sep_d",
+        "dc_sec",
+        "sep_e",
+        "mi_sec",
+        "sep_f",
+        "ab_sec",
+        "sep_g",
+        "flag",
+        "source"
+      ]
+    },
+    "status": {
+      "type": "Text",
+      "props": {
+        "text": "ℹ️ Repo Pulse - ACTIVE",
+        "variant": "lead"
+      }
+    },
+    "h_date": {
+      "type": "Heading",
+      "props": {
+        "text": "Repo Pulse - 2026-12-28 - [ACTIVE]",
+        "level": "h2"
+      }
+    },
+    "table_main": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Repo",
+          "Stars",
+          "Forks",
+          "Rel",
+          "Verdict"
+        ],
+        "rows": [
+          [
+            "soul.md",
+            "753 (+11)",
+            "80 (+3)",
+            "-",
+            "ACTIVE"
+          ],
+          [
+            "MiroShark",
+            "1517 (+11)",
+            "308 (+1)",
+            "-",
+            "ACTIVE"
+          ],
+          [
+            "opendia",
+            "1953 (+4)",
+            "159 (+1)",
+            "-",
+            "STEADY"
+          ],
+          [
+            "diel-cloud",
+            "808 (+1)",
+            "342 (+3)",
+            "-",
+            "STEADY"
+          ],
+          [
+            "minitor",
+            "24 (+1)",
+            "8 (+1)",
+            "-",
+            "STEADY"
+          ],
+          [
+            "allbox",
+            "1 (-)",
+            "1 (-)",
+            "+1",
+            "STEADY"
+          ],
+          [
+            "x402aff",
+            "9 (-)",
+            "2 (-)",
+            "-",
+            "QUIET"
+          ]
+        ]
+      }
+    },
+    "note_deltas": {
+      "type": "Text",
+      "props": {
+        "text": "Deltas are 7-day event counts (window since 2026-12-21T20:47Z); last logged counts are from 12-15, so absolute-count diffs span ~2 weeks.",
+        "variant": "caption"
+      }
+    },
+    "sep_a": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "soul_sec": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "soul_h",
+        "soul_meta",
+        "soul_nlbl",
+        "soul_notable",
+        "soul_olbl",
+        "soul_other",
+        "soul_flbl",
+        "soul_forks"
+      ]
+    },
+    "soul_h": {
+      "type": "Heading",
+      "props": {
+        "text": "aeonfun/soul.md - ACTIVE",
+        "level": "h3"
+      }
+    },
+    "soul_meta": {
+      "type": "Text",
+      "props": {
+        "text": "(11 stars vs avg4w baseline 7, default: <2 weeks of history)",
+        "variant": "muted"
+      }
+    },
+    "soul_nlbl": {
+      "type": "Text",
+      "props": {
+        "text": "Notable new stargazers (enriched 3 of 11):",
+        "variant": "body"
+      }
+    },
+    "soul_notable": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "soul_n1",
+        "soul_n2",
+        "soul_n3"
+      ]
+    },
+    "soul_n1": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "soul_n1_l",
+        "soul_n1_t"
+      ]
+    },
+    "soul_n1_l": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/Gilv-OSS",
+        "href": "https://github.com/Gilv-OSS"
+      }
+    },
+    "soul_n1_t": {
+      "type": "Text",
+      "props": {
+        "text": "45 repos",
+        "variant": "caption"
+      }
+    },
+    "soul_n2": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "soul_n2_l",
+        "soul_n2_t"
+      ]
+    },
+    "soul_n2_l": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/brandon0398",
+        "href": "https://github.com/brandon0398"
+      }
+    },
+    "soul_n2_t": {
+      "type": "Text",
+      "props": {
+        "text": "Brandon · 5 repos",
+        "variant": "caption"
+      }
+    },
+    "soul_n3": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "soul_n3_l",
+        "soul_n3_t",
+        "soul_n3_b"
+      ]
+    },
+    "soul_n3_l": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/riccardito",
+        "href": "https://github.com/riccardito"
+      }
+    },
+    "soul_n3_t": {
+      "type": "Text",
+      "props": {
+        "text": "Riccard Nef · 9 repos · 21 followers",
+        "variant": "caption"
+      }
+    },
+    "soul_n3_b": {
+      "type": "Text",
+      "props": {
+        "text": "\"Data Scientist\"",
+        "variant": "muted"
+      }
+    },
+    "soul_olbl": {
+      "type": "Text",
+      "props": {
+        "text": "Other new stargazers:",
+        "variant": "body"
+      }
+    },
+    "soul_other": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "soul_o1",
+        "soul_o2",
+        "soul_o3",
+        "soul_o4",
+        "soul_o5",
+        "soul_o6",
+        "soul_o7",
+        "soul_o8"
+      ]
+    },
+    "soul_o1": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/ungor34-wq",
+        "href": "https://github.com/ungor34-wq"
+      }
+    },
+    "soul_o2": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/michelle5101967-netizen",
+        "href": "https://github.com/michelle5101967-netizen"
+      }
+    },
+    "soul_o3": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/N0rdicSec",
+        "href": "https://github.com/N0rdicSec"
+      }
+    },
+    "soul_o4": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/KE5DXA",
+        "href": "https://github.com/KE5DXA"
+      }
+    },
+    "soul_o5": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/user01-2-GitProject",
+        "href": "https://github.com/user01-2-GitProject"
+      }
+    },
+    "soul_o6": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/pramodsvidyarthi",
+        "href": "https://github.com/pramodsvidyarthi"
+      }
+    },
+    "soul_o7": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/Fardan-Nurhidayat",
+        "href": "https://github.com/Fardan-Nurhidayat"
+      }
+    },
+    "soul_o8": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/EleclinaShaw1014GitUS",
+        "href": "https://github.com/EleclinaShaw1014GitUS"
+      }
+    },
+    "soul_flbl": {
+      "type": "Text",
+      "props": {
+        "text": "New forks:",
+        "variant": "body"
+      }
+    },
+    "soul_forks": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "soul_f1",
+        "soul_f2",
+        "soul_f3"
+      ]
+    },
+    "soul_f1": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "soul_f1_l",
+        "soul_f1_t"
+      ]
+    },
+    "soul_f1_l": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/ungor34-wq/soul.md",
+        "href": "https://github.com/ungor34-wq/soul.md"
+      }
+    },
+    "soul_f1_t": {
+      "type": "Text",
+      "props": {
+        "text": "12 repos",
+        "variant": "caption"
+      }
+    },
+    "soul_f2": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "soul_f2_l",
+        "soul_f2_loc",
+        "soul_f2_site",
+        "soul_f2_t"
+      ]
+    },
+    "soul_f2_l": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/flobotde/soul.md",
+        "href": "https://github.com/flobotde/soul.md"
+      }
+    },
+    "soul_f2_loc": {
+      "type": "Text",
+      "props": {
+        "text": "📍 Halle (Saale)",
+        "variant": "caption"
+      }
+    },
+    "soul_f2_site": {
+      "type": "Link",
+      "props": {
+        "label": "🌐 flobotde.github.com",
+        "href": "https://flobotde.github.com"
+      }
+    },
+    "soul_f2_t": {
+      "type": "Text",
+      "props": {
+        "text": "11 repos",
+        "variant": "caption"
+      }
+    },
+    "soul_f3": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "soul_f3_l",
+        "soul_f3_t"
+      ]
+    },
+    "soul_f3_l": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/jamesrwatsonx-creator/soul.md",
+        "href": "https://github.com/jamesrwatsonx-creator/soul.md"
+      }
+    },
+    "soul_f3_t": {
+      "type": "Text",
+      "props": {
+        "text": "James Watson · 1189 repos",
+        "variant": "caption"
+      }
+    },
+    "sep_b": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "mir_sec": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "mir_h",
+        "mir_meta",
+        "mir_nlbl",
+        "mir_notable",
+        "mir_olbl",
+        "mir_other",
+        "mir_flbl",
+        "mir_forks"
+      ]
+    },
+    "mir_h": {
+      "type": "Heading",
+      "props": {
+        "text": "aeonfun/MiroShark - ACTIVE",
+        "level": "h3"
+      }
+    },
+    "mir_meta": {
+      "type": "Text",
+      "props": {
+        "text": "(11 stars vs baseline 7)",
+        "variant": "muted"
+      }
+    },
+    "mir_nlbl": {
+      "type": "Text",
+      "props": {
+        "text": "Notable new stargazers (enriched 3 of 11):",
+        "variant": "body"
+      }
+    },
+    "mir_notable": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "mir_n1",
+        "mir_n2",
+        "mir_n3"
+      ]
+    },
+    "mir_n1": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "mir_n1_l",
+        "mir_n1_t"
+      ]
+    },
+    "mir_n1_l": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/Jean-Antoine-de-Anglerais",
+        "href": "https://github.com/Jean-Antoine-de-Anglerais"
+      }
+    },
+    "mir_n1_t": {
+      "type": "Text",
+      "props": {
+        "text": "Jean-Antoine d'Anglerais · 27 repos · 13 followers",
+        "variant": "caption"
+      }
+    },
+    "mir_n2": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "mir_n2_l",
+        "mir_n2_t",
+        "mir_n2_site",
+        "mir_n2_t2"
+      ]
+    },
+    "mir_n2_l": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/maximbl44",
+        "href": "https://github.com/maximbl44"
+      }
+    },
+    "mir_n2_t": {
+      "type": "Text",
+      "props": {
+        "text": "maxim · 📍 munich ·",
+        "variant": "caption"
+      }
+    },
+    "mir_n2_site": {
+      "type": "Link",
+      "props": {
+        "label": "🏢 whattheshit.one",
+        "href": "https://whattheshit.one"
+      }
+    },
+    "mir_n2_t2": {
+      "type": "Text",
+      "props": {
+        "text": "2 repos",
+        "variant": "caption"
+      }
+    },
+    "mir_n3": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "mir_n3_l",
+        "mir_n3_t"
+      ]
+    },
+    "mir_n3_l": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/15nnsi",
+        "href": "https://github.com/15nnsi"
+      }
+    },
+    "mir_n3_t": {
+      "type": "Text",
+      "props": {
+        "text": "Kira NotKnightley",
+        "variant": "caption"
+      }
+    },
+    "mir_olbl": {
+      "type": "Text",
+      "props": {
+        "text": "Other new stargazers:",
+        "variant": "body"
+      }
+    },
+    "mir_other": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "mir_o1",
+        "mir_o2",
+        "mir_o3",
+        "mir_o4",
+        "mir_o5",
+        "mir_o6",
+        "mir_o7",
+        "mir_o8"
+      ]
+    },
+    "mir_o1": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/B0lvan4ik",
+        "href": "https://github.com/B0lvan4ik"
+      }
+    },
+    "mir_o2": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/NikOneQ",
+        "href": "https://github.com/NikOneQ"
+      }
+    },
+    "mir_o3": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/vedcsolution",
+        "href": "https://github.com/vedcsolution"
+      }
+    },
+    "mir_o4": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/MrCraftyHNM",
+        "href": "https://github.com/MrCraftyHNM"
+      }
+    },
+    "mir_o5": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/yflau",
+        "href": "https://github.com/yflau"
+      }
+    },
+    "mir_o6": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/chinnaiyanvignesh",
+        "href": "https://github.com/chinnaiyanvignesh"
+      }
+    },
+    "mir_o7": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/EhanFod",
+        "href": "https://github.com/EhanFod"
+      }
+    },
+    "mir_o8": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/Victorensta",
+        "href": "https://github.com/Victorensta"
+      }
+    },
+    "mir_flbl": {
+      "type": "Text",
+      "props": {
+        "text": "New forks:",
+        "variant": "body"
+      }
+    },
+    "mir_forks": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "mir_f1"
+      ]
+    },
+    "mir_f1": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "mir_f1_l",
+        "mir_f1_t"
+      ]
+    },
+    "mir_f1_l": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/jamesrwatsonx-creator/MiroShark",
+        "href": "https://github.com/jamesrwatsonx-creator/MiroShark"
+      }
+    },
+    "mir_f1_t": {
+      "type": "Text",
+      "props": {
+        "text": "James Watson · 1189 repos",
+        "variant": "caption"
+      }
+    },
+    "sep_c": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "op_sec": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "op_h",
+        "op_olbl",
+        "op_other",
+        "op_flbl",
+        "op_f1"
+      ]
+    },
+    "op_h": {
+      "type": "Heading",
+      "props": {
+        "text": "aeonfun/opendia - STEADY",
+        "level": "h3"
+      }
+    },
+    "op_olbl": {
+      "type": "Text",
+      "props": {
+        "text": "Other new stargazers (not enriched, lookup budget spent):",
+        "variant": "body"
+      }
+    },
+    "op_other": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "op_o1",
+        "op_o2",
+        "op_o3",
+        "op_o4"
+      ]
+    },
+    "op_o1": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/YuHsiangTsai",
+        "href": "https://github.com/YuHsiangTsai"
+      }
+    },
+    "op_o2": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/jeevesh415",
+        "href": "https://github.com/jeevesh415"
+      }
+    },
+    "op_o3": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/zs819",
+        "href": "https://github.com/zs819"
+      }
+    },
+    "op_o4": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/adam-soukup",
+        "href": "https://github.com/adam-soukup"
+      }
+    },
+    "op_flbl": {
+      "type": "Text",
+      "props": {
+        "text": "New forks:",
+        "variant": "body"
+      }
+    },
+    "op_f1": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/jamesrwatsonx-creator/opendia",
+        "href": "https://github.com/jamesrwatsonx-creator/opendia"
+      }
+    },
+    "sep_d": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "dc_sec": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "dc_h",
+        "dc_olbl",
+        "dc_s1",
+        "dc_flbl",
+        "dc_forks"
+      ]
+    },
+    "dc_h": {
+      "type": "Heading",
+      "props": {
+        "text": "aeonfun/diel-cloud - STEADY",
+        "level": "h3"
+      }
+    },
+    "dc_olbl": {
+      "type": "Text",
+      "props": {
+        "text": "Other new stargazers:",
+        "variant": "body"
+      }
+    },
+    "dc_s1": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "dc_s1_l",
+        "dc_s1_t",
+        "dc_s1_b"
+      ]
+    },
+    "dc_s1_l": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/frambor",
+        "href": "https://github.com/frambor"
+      }
+    },
+    "dc_s1_t": {
+      "type": "Text",
+      "props": {
+        "text": "Krajinka · 📍 Slovakia · 🐦 @Fio02618066",
+        "variant": "caption"
+      }
+    },
+    "dc_s1_b": {
+      "type": "Text",
+      "props": {
+        "text": "\"crypto enthusiast\"",
+        "variant": "muted"
+      }
+    },
+    "dc_flbl": {
+      "type": "Text",
+      "props": {
+        "text": "New forks:",
+        "variant": "body"
+      }
+    },
+    "dc_forks": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "dc_f1",
+        "dc_f2",
+        "dc_f3"
+      ]
+    },
+    "dc_f1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "dc_f1_row",
+        "dc_f1_bio"
+      ]
+    },
+    "dc_f1_row": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "dc_f1_l",
+        "dc_f1_t",
+        "dc_f1_site",
+        "dc_f1_h"
+      ]
+    },
+    "dc_f1_l": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/flopx-xyz/diel-cloud",
+        "href": "https://github.com/flopx-xyz/diel-cloud"
+      }
+    },
+    "dc_f1_t": {
+      "type": "Text",
+      "props": {
+        "text": "FLOPX · 3 repos ·",
+        "variant": "caption"
+      }
+    },
+    "dc_f1_site": {
+      "type": "Link",
+      "props": {
+        "label": "🌐 https://flopx.xyz",
+        "href": "https://flopx.xyz"
+      }
+    },
+    "dc_f1_h": {
+      "type": "Text",
+      "props": {
+        "text": "🐦 @flopx_xyz",
+        "variant": "caption"
+      }
+    },
+    "dc_f1_bio": {
+      "type": "Text",
+      "props": {
+        "text": "\"The price of compute. Open GPU-hour price index for apps, smart contracts and AI agents on Robinhood Chain.\"",
+        "variant": "muted"
+      }
+    },
+    "dc_f2": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "dc_f2_l",
+        "dc_f2_t"
+      ]
+    },
+    "dc_f2_l": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/pluginmd/diel-cloud",
+        "href": "https://github.com/pluginmd/diel-cloud"
+      }
+    },
+    "dc_f2_t": {
+      "type": "Text",
+      "props": {
+        "text": "Pluginmd · 1379 repos · 21 followers",
+        "variant": "caption"
+      }
+    },
+    "dc_f3": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "dc_f3_l",
+        "dc_f3_t"
+      ]
+    },
+    "dc_f3_l": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/n00b-bot-rgb/diel-cloud",
+        "href": "https://github.com/n00b-bot-rgb/diel-cloud"
+      }
+    },
+    "dc_f3_t": {
+      "type": "Text",
+      "props": {
+        "text": "201 repos",
+        "variant": "caption"
+      }
+    },
+    "sep_e": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "mi_sec": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "mi_h",
+        "mi_olbl",
+        "mi_s1",
+        "mi_flbl",
+        "mi_f1"
+      ]
+    },
+    "mi_h": {
+      "type": "Heading",
+      "props": {
+        "text": "aeonfun/minitor - STEADY",
+        "level": "h3"
+      }
+    },
+    "mi_olbl": {
+      "type": "Text",
+      "props": {
+        "text": "Other new stargazers:",
+        "variant": "body"
+      }
+    },
+    "mi_s1": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/jamesrwatsonx-creator",
+        "href": "https://github.com/jamesrwatsonx-creator"
+      }
+    },
+    "mi_flbl": {
+      "type": "Text",
+      "props": {
+        "text": "New forks:",
+        "variant": "body"
+      }
+    },
+    "mi_f1": {
+      "type": "Link",
+      "props": {
+        "label": "github.com/jamesrwatsonx-creator/minitor",
+        "href": "https://github.com/jamesrwatsonx-creator/minitor"
+      }
+    },
+    "sep_f": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "ab_sec": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "ab_h",
+        "ab_rlbl",
+        "ab_rel"
+      ]
+    },
+    "ab_h": {
+      "type": "Heading",
+      "props": {
+        "text": "aeonfun/allbox - STEADY",
+        "level": "h3"
+      }
+    },
+    "ab_rlbl": {
+      "type": "Text",
+      "props": {
+        "text": "New releases:",
+        "variant": "body"
+      }
+    },
+    "ab_rel": {
+      "type": "Badge",
+      "props": {
+        "text": "v0.2.1",
+        "variant": "default"
+      }
+    },
+    "sep_g": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "flag": {
+      "type": "Alert",
+      "props": {
+        "title": "Flag",
+        "message": "jamesrwatsonx-creator (account created 2026-03-30, 1189 repos) starred/forked soul.md, opendia, MiroShark and minitor within ~5 minutes on 12-23 - same fork-farming shape as earlier flagged accounts. Treat these as non-organic.",
+        "type": "warning"
+      }
+    },
+    "source": {
+      "type": "Text",
+      "props": {
+        "text": "Source: events · x402aff QUIET (no activity)",
+        "variant": "caption"
+      }
+    }
+  }
+}
