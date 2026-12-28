@@ -1,0 +1,78 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "diel-cloud-update"
+      },
+      "children": [
+        "alert",
+        "sep",
+        "status",
+        "baseline_row",
+        "next"
+      ]
+    },
+    "alert": {
+      "type": "Alert",
+      "props": {
+        "title": "GitHub API unavailable",
+        "message": "GitHub API returned 502 on every call this run, so upstream HEAD could not be resolved.",
+        "type": "error"
+      },
+      "children": []
+    },
+    "sep": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "status": {
+      "type": "Text",
+      "props": {
+        "text": "Nothing was changed.",
+        "variant": "body"
+      },
+      "children": []
+    },
+    "baseline_row": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "baseline_label",
+        "baseline_badge"
+      ]
+    },
+    "baseline_label": {
+      "type": "Text",
+      "props": {
+        "text": "Baseline:",
+        "variant": "muted"
+      },
+      "children": []
+    },
+    "baseline_badge": {
+      "type": "Badge",
+      "props": {
+        "text": "8597ffa",
+        "variant": "outline"
+      },
+      "children": []
+    },
+    "next": {
+      "type": "Text",
+      "props": {
+        "text": "The baseline is still 8597ffa and the next run retries.",
+        "variant": "caption"
+      },
+      "children": []
+    }
+  }
+}

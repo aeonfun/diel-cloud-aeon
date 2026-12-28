@@ -1,10 +1,12 @@
 {
   "skill": "diel-cloud-update",
-  "last_analyzed": "2026-12-21T17:54:21Z",
-  "quality_score": 3,
-  "assessment": "Completed the sync job: reports 9 commits, 26 clean applies, 3 files flagged for review, and keeps operator-customized workflow files as manual items. Terse, with one garbled line ('X skills now read X'), and the PR is not independently verified.",
-  "flags": [],
-  "avg_score": 3.25,
+  "last_analyzed": "2026-12-28T20:48:26Z",
+  "quality_score": 1,
+  "assessment": "The run hit GitHub API 502s on every call, so upstream HEAD was never resolved and no merge or PR was produced; the error blocked the skill's core job, though the report is honest and nothing was altered.",
+  "flags": [
+    "api_error"
+  ],
+  "avg_score": 2.8,
   "history": [
     {
       "date": "2026-12-15",
@@ -28,6 +30,12 @@
       "date": "2026-12-21",
       "score": 3,
       "ts": "2026-12-21T17:54:21Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-28",
+      "score": 1,
+      "ts": "2026-12-28T20:48:26Z",
       "harness": "claude"
     }
   ]
