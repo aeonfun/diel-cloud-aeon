@@ -1,17 +1,11 @@
 {
   "skill": "tweet-digest",
-  "last_analyzed": "2026-12-27T21:28:36Z",
-  "quality_score": 4,
-  "assessment": "Substantive, well-structured digest with a link for each claim and an explicit caveat that figures are as stated in the tweets; it is limited to one account with no timestamps, and the claims themselves are unverified.",
+  "last_analyzed": "2026-12-28T20:48:44Z",
+  "quality_score": 3,
+  "assessment": "Completes the account-digest job with five specific, linked tweets grouped by theme and no visible invention, but it is thin (no timestamps, no fetch window, no per-account coverage note) and the content can't be confirmed from the output alone.",
   "flags": [],
-  "avg_score": 2.57,
+  "avg_score": 2.6,
   "history": [
-    {
-      "date": "2026-10-30",
-      "score": 2,
-      "ts": "2026-10-30T21:26:21Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-10-31",
       "score": 3,
@@ -184,6 +178,12 @@
       "date": "2026-12-27",
       "score": 4,
       "ts": "2026-12-27T21:28:36Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-28",
+      "score": 3,
+      "ts": "2026-12-28T20:48:44Z",
       "harness": "claude"
     }
   ]

@@ -1,0 +1,201 @@
+{
+  "root": "card_root",
+  "state": {},
+  "elements": {
+    "card_root": {
+      "type": "Card",
+      "props": {
+        "title": "Tweet Digest",
+        "description": "2026-12-28"
+      },
+      "children": [
+        "title_h",
+        "date_text",
+        "sec_security",
+        "sep_1",
+        "sec_year",
+        "sep_2",
+        "sec_product"
+      ]
+    },
+    "title_h": {
+      "type": "Heading",
+      "props": {
+        "text": "Tweet Digest: 2026-12-28",
+        "level": "h2"
+      },
+      "children": []
+    },
+    "date_text": {
+      "type": "Text",
+      "props": {
+        "text": "Digest for 2026-12-28",
+        "variant": "muted"
+      },
+      "children": []
+    },
+    "sec_security": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_security",
+        "tw_1",
+        "link_1",
+        "tw_2",
+        "link_2"
+      ]
+    },
+    "h_security": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Security bench",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "tw_1": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Tencent's hy4.1 flash matched Opus 5.5 on aeon-bench (18 of 32) at $0.20 a bug, 19x cheaper, and never refused a target, but 3 of every 4 bugs it reports can't be trusted -"
+      },
+      "children": []
+    },
+    "link_1": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2137577674398933349"
+      },
+      "children": []
+    },
+    "tw_2": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Full hy4.1 flash bench page posted -"
+      },
+      "children": []
+    },
+    "link_2": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2137577676856516676"
+      },
+      "children": []
+    },
+    "sep_1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "sec_year": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_year",
+        "tw_3",
+        "link_3",
+        "tw_4",
+        "link_4"
+      ]
+    },
+    "h_year": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Year in review",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "tw_3": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "2026 recap video: one repo and a fair-launched token in March to 200+ security fixes, 150+ products made safer and $600K+ of $AEON bought back -"
+      },
+      "children": []
+    },
+    "link_3": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2137514725202072062"
+      },
+      "children": []
+    },
+    "tw_4": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Long-form article posted alongside the recap -"
+      },
+      "children": []
+    },
+    "link_4": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2137514272582177073"
+      },
+      "children": []
+    },
+    "sep_2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "sec_product": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_product",
+        "tw_5",
+        "link_5"
+      ]
+    },
+    "h_product": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Product spotlight",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "tw_5": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Daily product spotlight: today's pick is x402aff -"
+      },
+      "children": []
+    },
+    "link_5": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2137569736515104830"
+      },
+      "children": []
+    }
+  }
+}
