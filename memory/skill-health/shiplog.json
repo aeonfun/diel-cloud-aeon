@@ -1,10 +1,10 @@
 {
   "skill": "shiplog",
-  "last_analyzed": "2026-12-21T18:01:35Z",
-  "quality_score": 4,
-  "assessment": "Substantive, well-structured shiplog with per-repo PR counts that sum to the stated 100, star deltas from a prior snapshot, and honest gaps (X unavailable, stale SKILL.md). Minor issue: the ready-to-post copy says \"100+ PRs\" even though the search was capped at 100.",
+  "last_analyzed": "2026-12-28T09:52:01Z",
+  "quality_score": 3,
+  "assessment": "Completes the shiplog job with sourced, specific claims and honest gaps (100-row search cap, timed-out operator X query), but the ready-to-post copy attributes the 100+ cross-repo PRs to the flagship, contradicting the article's 18 flagship PRs, and the OpenCart fix is listed under security without clarifying whose repo it touched.",
   "flags": [],
-  "avg_score": 3.79,
+  "avg_score": 3.76,
   "history": [
     {
       "date": "2026-06-15",
@@ -132,6 +132,12 @@
       "date": "2026-12-21",
       "score": 4,
       "ts": "2026-12-21T18:01:35Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-28",
+      "score": 3,
+      "ts": "2026-12-28T09:52:01Z",
       "harness": "claude"
     }
   ]

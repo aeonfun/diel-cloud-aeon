@@ -1,0 +1,165 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "shiplog",
+        "description": "diel cloud + miroshark · dec 21 → dec 28"
+      },
+      "children": [
+        "heading",
+        "window",
+        "intro",
+        "bytes",
+        "sep1",
+        "traction_heading",
+        "traction",
+        "migration",
+        "sep2",
+        "star",
+        "link"
+      ]
+    },
+    "heading": {
+      "type": "Heading",
+      "props": {
+        "text": "diel cloud + miroshark shiplog ⭐",
+        "level": "h2"
+      }
+    },
+    "window": {
+      "type": "Badge",
+      "props": {
+        "text": "dec 21 → dec 28",
+        "variant": "outline"
+      }
+    },
+    "intro": {
+      "type": "Text",
+      "props": {
+        "text": "shipped 100+ PRs + 18 commits on the flagship this window. the bytes:",
+        "variant": "lead"
+      }
+    },
+    "bytes": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "byte_scanner",
+        "byte_scheduler",
+        "byte_bench",
+        "byte_allbox",
+        "byte_security"
+      ]
+    },
+    "byte_scanner": {
+      "type": "Text",
+      "props": {
+        "text": "secret-egress scanner: now flags DNS, PowerShell, Python http.client, Go & Rust exfil paths. agents can't leak what we can see",
+        "variant": "body"
+      }
+    },
+    "byte_scheduler": {
+      "type": "Text",
+      "props": {
+        "text": "scheduler: nested dependency ordering, reactive handlers fire once per tick, partial matches rejected",
+        "variant": "body"
+      }
+    },
+    "byte_bench": {
+      "type": "Text",
+      "props": {
+        "text": "aeon-bench: new model rows, provider errors no longer scored as zeros",
+        "variant": "body"
+      }
+    },
+    "byte_allbox": {
+      "type": "Text",
+      "props": {
+        "text": "allbox 0.2.1: Daytona v2 deadlines, Luxor images by digest",
+        "variant": "body"
+      }
+    },
+    "byte_security": {
+      "type": "Text",
+      "props": {
+        "text": "security: OpenCart coupon race fixed in 4.1 & 4.2, gRPC Go RLS cache key collision fixed in v1.86.0",
+        "variant": "body"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "traction_heading": {
+      "type": "Heading",
+      "props": {
+        "text": "traction",
+        "level": "h3"
+      }
+    },
+    "traction": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "md"
+      },
+      "children": [
+        "stat_diel",
+        "stat_miroshark"
+      ]
+    },
+    "stat_diel": {
+      "type": "Stat",
+      "props": {
+        "label": "diel-cloud ⭐",
+        "value": "808",
+        "delta": "+0 this window",
+        "trend": "neutral"
+      }
+    },
+    "stat_miroshark": {
+      "type": "Stat",
+      "props": {
+        "label": "MiroShark ⭐",
+        "value": "1516",
+        "delta": "+10 this window",
+        "trend": "up"
+      }
+    },
+    "migration": {
+      "type": "Alert",
+      "props": {
+        "title": "MiroShark → Aeon migration complete 🦈",
+        "type": "success"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "star": {
+      "type": "Text",
+      "props": {
+        "text": "⭐",
+        "variant": "body"
+      }
+    },
+    "link": {
+      "type": "Link",
+      "props": {
+        "label": "View full shiplog (2026-12-28)",
+        "href": "https://github.com/aeonfun/diel-cloud-aeon/blob/main/output/articles/shiplog-2026-12-28.md"
+      }
+    }
+  }
+}
