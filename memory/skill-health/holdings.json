@@ -1,10 +1,10 @@
 {
   "skill": "holdings",
-  "last_analyzed": "2026-12-21T17:53:39Z",
+  "last_analyzed": "2026-12-28T09:44:37Z",
   "quality_score": 4,
-  "assessment": "Delivers the required holdings fields (amount, % supply, 7d change, 30d marked building) with consistent arithmetic across wallets and percentages, states sources, and omits dollar value. Minor issue: the 7d window is compared against a 2026-12-15 snapshot, which is 6 days back, not 7.",
+  "assessment": "Meets the holdings job: amount, % of supply, 7d growth against a named snapshot, and 30d correctly marked 'building' with no dollar value. Wallet sums (21.19B + 1.04M + 500.18M) match the 21.69B total, the 7d percentage is consistent with the stated amounts, and sources are attributed. Live RPC and supply figures could not be independently checked here.",
   "flags": [],
-  "avg_score": 3.61,
+  "avg_score": 3.63,
   "history": [
     {
       "date": "2026-07-30",
@@ -116,6 +116,12 @@
       "date": "2026-12-21",
       "score": 4,
       "ts": "2026-12-21T17:53:39Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-28",
+      "score": 4,
+      "ts": "2026-12-28T09:44:37Z",
       "harness": "claude"
     }
   ]
