@@ -1,17 +1,13 @@
 {
   "skill": "tweet-digest",
-  "last_analyzed": "2026-12-28T20:48:44Z",
-  "quality_score": 3,
-  "assessment": "Completes the account-digest job with five specific, linked tweets grouped by theme and no visible invention, but it is thin (no timestamps, no fetch window, no per-account coverage note) and the content can't be confirmed from the output alone.",
-  "flags": [],
-  "avg_score": 2.6,
+  "last_analyzed": "2026-12-29T19:55:17Z",
+  "quality_score": 2,
+  "assessment": "Short two-tweet digest with specific status URLs, figures, and a quoted year-in-review claim, but nothing in the output lets a reader check them, and the odd metric phrasing ('7.7M GitHub stars worth of repos secured') reads as unverifiable.",
+  "flags": [
+    "unverifiable_claim"
+  ],
+  "avg_score": 2.57,
   "history": [
-    {
-      "date": "2026-10-31",
-      "score": 3,
-      "ts": "2026-10-31T17:52:30Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-01",
       "score": 1,
@@ -184,6 +180,12 @@
       "date": "2026-12-28",
       "score": 3,
       "ts": "2026-12-28T20:48:44Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-29",
+      "score": 2,
+      "ts": "2026-12-29T19:55:17Z",
       "harness": "claude"
     }
   ]
