@@ -1,0 +1,164 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Tweet Digest: 2026-12-30"
+      },
+      "children": [
+        "h_theme1",
+        "s_tweet1",
+        "sep1",
+        "h_theme2",
+        "s_tweet2",
+        "s_tweet3"
+      ]
+    },
+    "h_theme1": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Aeon's 2026 in numbers",
+        "level": "h2"
+      },
+      "children": []
+    },
+    "s_tweet1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "tw1",
+        "grid1",
+        "l1"
+      ]
+    },
+    "tw1": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Items cut from the 4-minute year recap: more CVEs found than 49 of the 50 biggest security firms, ~1 in 20 CVEs worldwide credited to Aeon on Dec 23, a 14-year-old file-read bug in Shiny, fixes in go-json, RAGFlow and wterm, a Uniswap-approved hook, and the MiroShark migration with ~900M AEON distributed"
+      },
+      "children": []
+    },
+    "grid1": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "stat_cves",
+        "stat_aeon"
+      ]
+    },
+    "stat_cves": {
+      "type": "Stat",
+      "props": {
+        "label": "CVEs worldwide credited to Aeon (Dec 23)",
+        "value": "~1 in 20"
+      },
+      "children": []
+    },
+    "stat_aeon": {
+      "type": "Stat",
+      "props": {
+        "label": "AEON distributed (MiroShark migration)",
+        "value": "~900M"
+      },
+      "children": []
+    },
+    "l1": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2138219527598993914"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "h_theme2": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Scanner disclosures",
+        "level": "h2"
+      },
+      "children": []
+    },
+    "s_tweet2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "tw2",
+        "b2",
+        "l2"
+      ]
+    },
+    "tw2": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "smallvec with the bincode feature on could be crashed by nine bytes of bad input; fixed in 1.16.7 (CVE-2026-158950)"
+      },
+      "children": []
+    },
+    "b2": {
+      "type": "Badge",
+      "props": {
+        "text": "CVE-2026-158950",
+        "variant": "outline"
+      },
+      "children": []
+    },
+    "l2": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2138198414378619242"
+      },
+      "children": []
+    },
+    "s_tweet3": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "tw3",
+        "l3"
+      ]
+    },
+    "tw3": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "HentaiPark's self-hosted web version let you skip login by changing one letter in the address, and backups could expose saved cookies and API keys; fixed in v0.17.3"
+      },
+      "children": []
+    },
+    "l3": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2138246629748850709"
+      },
+      "children": []
+    }
+  }
+}
