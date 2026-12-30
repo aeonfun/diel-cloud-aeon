@@ -1,0 +1,131 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "token-report"
+      },
+      "children": [
+        "headline",
+        "breakout_alert",
+        "stats",
+        "sep1",
+        "stats2",
+        "sep2",
+        "chart_link"
+      ]
+    },
+    "headline": {
+      "type": "Heading",
+      "props": {
+        "text": "$AEON: BREAKOUT",
+        "level": "h2"
+      },
+      "children": []
+    },
+    "breakout_alert": {
+      "type": "Alert",
+      "props": {
+        "title": "BREAKOUT",
+        "message": "+24.5% in 24h on 2.6× the 7d average volume; liquidity up 14.8% since last report.",
+        "type": "warning"
+      },
+      "children": []
+    },
+    "stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "stat_price",
+        "stat_liq",
+        "stat_vol"
+      ]
+    },
+    "stat_price": {
+      "type": "Stat",
+      "props": {
+        "label": "Price",
+        "value": "$0.00004749",
+        "delta": "+24.5% 24h",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_liq": {
+      "type": "Stat",
+      "props": {
+        "label": "Liq",
+        "value": "$568.5K",
+        "delta": "+14.8% since last report",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "stat_vol": {
+      "type": "Stat",
+      "props": {
+        "label": "Vol",
+        "value": "$183.9K",
+        "delta": "2.6× 7d",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "stats2": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "md"
+      },
+      "children": [
+        "ratio",
+        "whales"
+      ]
+    },
+    "ratio": {
+      "type": "Stat",
+      "props": {
+        "label": "Buys/Sells",
+        "value": "297/223",
+        "delta": "ratio 1.33",
+        "trend": "up"
+      },
+      "children": []
+    },
+    "whales": {
+      "type": "Badge",
+      "props": {
+        "text": "Whales: 14",
+        "variant": "default"
+      },
+      "children": []
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "chart_link": {
+      "type": "Link",
+      "props": {
+        "label": "Chart: GeckoTerminal pool",
+        "href": "https://www.geckoterminal.com/base/pools/0x4a9b9e13975d26f4e3e17c655593bb82145dd4452aedafb826d856b817c9cfd4"
+      },
+      "children": []
+    }
+  }
+}
