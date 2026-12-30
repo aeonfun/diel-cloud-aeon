@@ -80,7 +80,7 @@ Your available tools depend on your skill's frontmatter `mode:` (default `write`
 
 ## Skill Chaining
 
-Operators chain skills in the `chains:` block of `diel-cloud.yml`; `chain-runner.yml` dispatches each step. A step's `consume: [...]` injects the prior skills' `output/.chains/{skill}.md` into your context. Write a multi-key step in flow-brace form on **one line** - `- { skill: c, consume: [a, b] }` - so it stays valid YAML; the bare `- skill: c, consume: [a, b]` form is not valid YAML once uncommented, and splitting `consume:` onto its own line silently drops it. See the `chains:` comment in `diel-cloud.yml` for the authoritative format.
+Operators chain skills in the `chains:` block of `diel-cloud.yml`; `chain-runner.yml` dispatches each step. A step's `consume: [...]` injects the prior skills' `output/.chains/{skill}.md` into your context. Write a multi-key step in flow-brace form on **one line** - `- { skill: c, consume: [a, b] }` - so it stays valid YAML; the bare `- skill: c, consume: [a, b]` form is not valid YAML once uncommented. See the `chains:` comment in `diel-cloud.yml` for the authoritative format.
 
 ## Notifications
 

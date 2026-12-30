@@ -1,5 +1,5 @@
 name: egress-audit
-description: Start iron-proxy in warn mode and route the job's traffic through it (audit-only, fail-open)
+description: Start iron-proxy and route the job's traffic through it (audit mode fails open, enforce mode fails closed)
 inputs:
   skill:
     description: Skill name - labels the audit log and selects eyebrowlock hosts
@@ -80,7 +80,7 @@ runs:
         echo "--- iron-proxy config (mode: ${EGRESS_MODE}) ---"
         cat "$RUNNER_TEMP/iron/proxy.yaml"
 
-    - name: Start proxy (fail-open)
+    - name: Start proxy
       shell: bash
       run: |
         [ "${IRON_AUDIT_UP:-1}" = "0" ] && exit 0
@@ -98,18 +98,35 @@ runs:
         if [ "$up" = "1" ]; then sleep 1; kill -0 "$PID" 2>/dev/null || up=dead; fi
         if [ "$up" != "1" ]; then
           echo "IRON_AUDIT_UP=0" >> "$GITHUB_ENV"
-          echo "::warning::iron-proxy not healthy (${up}) - audit skipped, run continues"
+          echo "::warning::iron-proxy not healthy (${up}) - proxy not used"
           echo "--- proxy output ---"; cat "$RUNNER_TEMP/iron/audit.jsonl" 2>/dev/null || true
           exit 0
         fi
-        echo "iron-proxy up on 127.0.0.1:8080 (warn/audit mode)"
+        # An open port is not enough: a proxy that cannot reach GitHub 502s every
+        # call of the run. Same outcome as a dead proxy (the next step decides).
+        if ! PROBE=$(bash .github/scripts/iron-probe.sh "$RUNNER_TEMP/iron/certs/ca.crt" "$RUNNER_TEMP/iron/audit.jsonl"); then
+          echo "IRON_AUDIT_UP=0" >> "$GITHUB_ENV"
+          echo "::warning::iron-proxy cannot reach api.github.com - proxy not used ($(printf '%s' "$PROBE" | tr '\n' ' '))"
+          kill "$PID" 2>/dev/null || true
+          exit 0
+        fi
+        echo "$PROBE"
+        echo "iron-proxy up on 127.0.0.1:8080"
 
     - name: Export proxy env
       shell: bash
       env:
         EGRESS_MODE: ${{ inputs.mode }}
       run: |
+        EGRESS_MODE="${EGRESS_MODE,,}"   # iron-config.mjs lowercases it too
         if [ "${IRON_AUDIT_UP:-1}" = "0" ]; then
+          # enforce is a security boundary: without the proxy nothing blocks
+          # off-list hosts, so stop the job instead of running unprotected.
+          if [ "$EGRESS_MODE" = "enforce" ]; then
+            echo "egress proxy unavailable in enforce mode" > /tmp/skill-error.txt
+            echo "::error::egress proxy unavailable and EGRESS_MODE=enforce - refusing to run without it"
+            exit 1
+          fi
           echo "audit not active - proxy env not exported, run proceeds normally"
           exit 0
         fi

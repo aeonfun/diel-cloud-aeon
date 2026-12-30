@@ -84,25 +84,32 @@ Track success/failure per source in a `sources` map; on a single endpoint failur
 
 **a) Operator PRs across all repos in the window** (grouped by repo + totals):
 ```bash
-gh search prs --author "<OPERATOR>" --created ">=<SINCE_DATE>" \
-  --json number,title,repository,state,createdAt,url --limit 100 \
+gh search prs --author "<OPERATOR>" --created ">=<SINCE>" \
+  --json number,title,repository,state,createdAt,url --limit 1000 \
   --jq 'group_by(.repository.nameWithOwner)[] | {repo: .[0].repository.nameWithOwner, count: length,
          prs: [.[] | {date: .createdAt[0:10], state, number, title}]}'
 ```
-If 100 rows come back, note the result may be truncated.
-
-**b) Flagship headline numbers** - for each `flagship_repos` entry, count commits + merged PRs in the window (the numbers the audience cares about). Two calls per repo, with the repo and SINCE written in literally:
+The total comes from GitHub's own count, never from counting rows:
 ```bash
-gh api "repos/<REPO>/commits" -X GET -f since="<SINCE>" \
-  --jq '"<REPO> commits: " + ([.[] | .sha] | length | tostring)'
+gh api -X GET search/issues -f q='is:pr author:<OPERATOR> created:>=<SINCE>' -f per_page=1 --jq .total_count
+```
+It prints PR_TOTAL: PRs opened across **all** repos, not the flagship. If it is above the rows listed, say the per-repo list is partial.
+
+**b) Flagship headline numbers** - for each `flagship_repos` entry, count commits + merged PRs in the window (the numbers the audience cares about). Two calls per repo, with the repo and SINCE written in literally (the first prints commits, the second merged PRs):
+```bash
+gh api "repos/<REPO>/commits" -X GET --paginate -f since="<SINCE>" -f per_page=100 --jq '.[].sha' | wc -l
 ```
 ```bash
-gh api "repos/<REPO>/pulls" -X GET -f state=closed -f sort=updated -f direction=desc \
-  --jq '"<REPO> merged PRs: " + ([.[] | select(.merged_at != null and .merged_at > "<SINCE>")] | length | tostring)'
+gh api -X GET search/issues -f q='repo:<REPO> is:pr is:merged merged:>=<SINCE>' -f per_page=1 --jq .total_count
 ```
-If a call fails, log `fail` for that repo and move on.
+If a call prints an error (even next to a `0`), log `fail` for that repo and move on; never report that `0`.
 
-**c) The security flex** — PRs the operator landed in repos they do NOT own (the "a project merged a fix from us" candidates). Filter the Step-2a result to external repos whose title matches a security keyword (`security|ssrf|cve|credential|sandbox|escape|injection|vuln|redos|xss|toctou|path traversal|prototype pollution|deserial`). Merged ones are the marquee story — if it's a named org (not a random fork), that's a headline bullet.
+**c) The security flex** - PRs the operator landed in repos they do NOT own (the "a project merged a fix from us" candidates). This is its own query, by **merge** date: never filter the Step-2a list, which goes by open date and misses a PR opened earlier and merged now. Write one `-user:<OWNER>` for OPERATOR and for each distinct owner (the part before `/`) of the repos in `memory/products.md` and `memory/watched-repos.md`; skip a watched repo's owner when the operator does not own or belong to it:
+```bash
+gh api -X GET search/issues -f q='is:pr is:merged author:<OPERATOR> merged:>=<SINCE> -user:<OPERATOR> -user:<OWNER>' -f per_page=100 \
+  --jq '"total: \(.total_count)", (.items[] | "\(.pull_request.merged_at[0:10]) \(.html_url) \(.title)")'
+```
+`total` is the number to report; above 100, repeat with `-f page=2` and so on. If the call fails, log `fail` and say external merges are unknown, never "0 found". List every row. Call one a security fix when its title, or its body when the title does not settle it (`gh pr view <URL> --json title,body`), says so (security, ssrf, cve, credential, sandbox escape, injection, redos, xss, toctou, path traversal, prototype pollution, deserialization, denial of service); a plain title often hides one, so do not drop a row on its title. Merged ones are the marquee story - if it's a named org (not a random fork), that's a headline bullet.
 
 **d) Star delta** (north-star metric — flagships only, they're public):
 ```bash
@@ -146,7 +153,7 @@ jq -r '.output[] | select(.type == "message") | .content[] | select(.type == "ou
 ```
 Keep only posts Grok actually returned with a real `https://x.com/<handle>/status/<id>` permalink - never invent a post, date or count. From the **operator** text, separate **original posts** from **RTs** (RT text starts with `RT @`) — RTs are amplification, not ships. From the **projects** text, note the bangers (sort by likes/views) — one or two feed the digest's narrative section.
 
-**On a real failure, skip that source — never fabricate posts.** If a source's curl returns non-200, an empty/unparseable body, or times out, record the **true reason** for that source and continue with whatever other sources succeeded. Reason codes: `key-unset` (only if the key check above gave `KEY_UNSET`), `http-<code>` (non-2xx), `empty` (200 but no posts parsed), `timeout` (exceeded `--max-time`). Never write "XAI_API_KEY unavailable" when the key was set.
+**On a real failure, skip that source — never fabricate posts.** If a source's curl returns non-200, an empty/unparseable body, or times out, record the **true reason** for that source and continue with whatever other sources succeeded. Reason codes: `key-unset` (only if the key check above gave `KEY_UNSET`), `http-<code>` (non-2xx), `empty` (200 but no posts parsed), `timeout` (exceeded `--max-time`; `./secretcurl` does not retry it, so do not resend it either). A timeout on one source says nothing about the next: after an operator timeout still send the `projects` call and the Step 4 `ecosystem` call. Never write "XAI_API_KEY unavailable" when the key was set.
 
 **Path B - WebFetch (last resort, per source).** Only if a source failed Path A for one of the real reasons above: WebFetch that source's public `https://x.com/<handle>` profile(s), no auth, and mark that source `x_source=webfetch` (lower quality; prefer posts inside the window). If every X source fails all paths, set `x_source=none` and write the GitHub-only shiplog (note the gap) - **never abort**.
 
@@ -165,7 +172,7 @@ Keep only posts Grok actually returned with a real `https://x.com/<handle>/statu
 
 | Condition | Status | Action |
 |-----------|--------|--------|
-| 0 PRs AND 0 flagship commits AND no notable X | `SHIPLOG_NOTHING_NEW` | Notify-optional — no article. Skip to Step 8, **still advance state.** |
+| 0 PRs AND 0 external merges AND 0 flagship commits AND no notable X | `SHIPLOG_NOTHING_NEW` | Notify-optional - no article. Skip to Step 8, **still advance state.** |
 | < 3 substantive ships total | `SHIPLOG_LIGHT` | Short post (3-bullet form). |
 | Otherwise | `SHIPLOG_OK` | Full digest + post. |
 
@@ -175,12 +182,12 @@ If `${var}` narrows to one repo/project and nothing matched, status `SHIPLOG_NO_
 
 **Output handling — no PR.** This is a content skill: write the article straight to `output/articles/` and let the workflow's commit step push it to `main` (same as the `article` skill). Do **not** create a branch or open a pull request — `CLAUDE.md`'s "branch + PR, never push to main" rule is for source-code changes, not generated articles.
 
-Write the **digest** to `output/articles/shiplog-${TODAY}.md`: themed "what shipped" sections, a **By-the-numbers** line (PRs · commits · star deltas), traction/ecosystem, and the gaps you hit. Then append the **ready-to-post shiplog** using this template — load `soul/STYLE.md` first so the register matches (if `soul/` is empty, write a plain, direct post and drop the `⭐` sign-off):
+Write the **digest** to `output/articles/shiplog-${TODAY}.md`: themed "what shipped" sections, a **By-the-numbers** line (PR_TOTAL PRs across all repos · commits on each flagship · external merges · star deltas, each with its scope), traction/ecosystem, and the gaps you hit. Then append the **ready-to-post shiplog** using this template - load `soul/STYLE.md` first so the register matches (if `soul/` is empty, write a plain, direct post and drop the `⭐` sign-off):
 
 ```
 <product(s)> shiplog ⭐ <span: month day → day>
 
-shipped ~<N> PRs + <M> commits this window. the bytes:
+<PR_TOTAL> PRs across all repos, <M> commits on <flagship> this window. the bytes:
 
 - <punchy ship 1>: <one-line what+why>. <@handles of projects involved>
 - <punchy ship 2>: ...

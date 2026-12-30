@@ -32,7 +32,7 @@ export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.com GIT_COMMITTER_NAME=t GIT
     on && started && /^      # Votable health/ { exit }
     on && started { print }
   ' "$RUNNER" | sed 's/^          //' \
-    | sed 's/\${{ steps\.skill\.outputs\.name }}/digest/; s/\${{ steps\.run\.outcome }}/$T_OUTCOME/; s/\${{ steps\.analyze\.outputs\.QUALITY_SCORE }}//'
+    | sed 's/\${{ steps\.skill\.outputs\.name }}/${T_SKILL:-digest}/; s/\${{ steps\.run\.outcome }}/$T_OUTCOME/; s/\${{ steps\.analyze\.outputs\.QUALITY_SCORE }}//'
 } > "$TMP/runner-step.sh"
 grep -q 'apply_state_update' "$TMP/runner-step.sh" && grep -q 'Failed to commit cron state' "$TMP/runner-step.sh" \
   && ! grep -q '\${{' "$TMP/runner-step.sh" \
@@ -125,6 +125,24 @@ D="$TMP/a3"; setup "$D"
 out=$(cd "$D/run" && T_OUTCOME=skipped IDLE_SKIP=true bash -e "$TMP/runner-step.sh" 2>&1)
 [ "$(jq -r '.digest.last_status' <<<"$(remote_state "$D")")" = success ] \
   && pass "runner: idle skip recorded as success" || { bad "runner: idle skip not recorded as success"; echo "$out"; }
+
+# --- runner: diel-cloud-update that could not read upstream is a failure ------
+# <case> <expected last_status> <result text>
+update_case() {
+  local name="$1" want="$2" text="$3" got
+  D="$TMP/u"; setup "$D"
+  printf '%s\n' "$text" > "$D/result.txt"
+  out=$(cd "$D/run" && T_SKILL="${4:-diel-cloud-update}" T_OUTCOME=success SKILL_RESULT_FILE="$D/result.txt" bash -e "$TMP/runner-step.sh" 2>&1)
+  got=$(jq -r --arg s "${4:-diel-cloud-update}" '.[$s].last_status' <<<"$(remote_state "$D")")
+  [ "$got" = "$want" ] && pass "runner: update $name -> $want" || { bad "runner: update $name -> $got, want $want"; echo "$out"; }
+}
+update_case "error status line" failed $'Upstream unreadable.\n\n## Summary\n- nothing\n\nStatus: DIELCLOUD_UPDATE_ERROR'
+update_case "bold status line" failed '**Status:** `DIELCLOUD_UPDATE_ERROR`'
+update_case "error named without a status line" failed 'The skill treats this as `DIELCLOUD_UPDATE_ERROR`, so I stopped.'
+update_case "migrate error, then synced" success $'migrate gave DIELCLOUD_UPDATE_ERROR, went on\nStatus: DIELCLOUD_UPDATE_OK'
+update_case "in sync" success 'Status: DIELCLOUD_UPDATE_IN_SYNC'
+update_case "no status at all" success 'All good.'
+update_case "other skill quoting the code" success 'Status: DIELCLOUD_UPDATE_ERROR' digest
 
 # --- chain-runner.yml: push race ----------------------------------------------
 D="$TMP/c1"; setup "$D"; arm_race_on_first_push "$D"
