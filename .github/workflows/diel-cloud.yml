@@ -842,8 +842,9 @@ jobs:
       # Egress hardening P2 (audit). OPT-IN: set repo var EGRESS_AUDIT=1 to enable.
       # Starts iron-proxy in WARN mode (nothing blocked; EGRESS_MODE=enforce opts into
       # blocking off-list hosts) and routes this job's egress through it for a per-request
-      # audit log; fail-open, so a proxy that never comes up just skips the audit and the
-      # run proceeds. Env is exported via $GITHUB_ENV and reaches the claude process
+      # audit log. Audit mode is fail-open: a proxy that never comes up, or cannot reach
+      # GitHub, just skips the audit. Enforce mode is fail-closed: the job stops.
+      # Env is exported via $GITHUB_ENV and reaches the claude process
       # inside bwrap (no --clearenv in the sandbox prefix). This is egress control +
       # audit, NOT credential isolation on a same-box runner; WebFetch/WebSearch bypass it
       # (enforce also sets CLAUDE_CODE_DISABLE_WEB_FETCH=1; WebSearch still bypasses).
@@ -2048,6 +2049,14 @@ jobs:
               EGRESS_DENIED=$(echo "$EGRESS_REPORT" | jq -c '.hosts // []')
               echo "::warning::egress_blocked - allowlist denied needed hosts: $(echo "$EGRESS_DENIED" | jq -c '[.[].host]')"
             fi
+            # The proxy refused to dial, or could not reach, a host the skill used.
+            EGRESS_ERRORS=$(echo "$EGRESS_REPORT" | jq -c '.errors // []')
+            if [ "$EGRESS_ERRORS" != "[]" ]; then
+              echo "::warning::egress proxy errors: $EGRESS_ERRORS"
+              if echo "$EGRESS_ERRORS" | jq -e 'any(.[]; .refused > 0)' >/dev/null; then
+                FLAGS=$(echo "$FLAGS" | jq -c '. + ["egress_error"] | unique')
+              fi
+            fi
           fi
 
           # A missing or out-of-range score means the judge malformed its reply, not
@@ -2405,6 +2414,22 @@ jobs:
           ERROR_SIG=""
           if [ "$CRON_STATUS" = "failed" ] && [ -f /tmp/skill-error.txt ]; then
             ERROR_SIG=$(cat /tmp/skill-error.txt)
+          fi
+
+          # diel-cloud-update can end cleanly having done nothing because it could
+          # not read upstream. Its last line names the exit status; without that
+          # line, an output naming only the error status counts too.
+          RESULT_FILE="${SKILL_RESULT_FILE:-/tmp/skill-result.txt}"
+          if [ "$RUN_OUTCOME" = "success" ] && [ "$SKILL" = "diel-cloud-update" ] && [ -f "$RESULT_FILE" ]; then
+            UPDATE_STATUS=$(sed -nE 's/^[^A-Za-z]*Status:[^A-Z]*(DIELCLOUD_UPDATE_[A-Z_]+).*/\1/p' "$RESULT_FILE" | tail -1)
+            if [ -z "$UPDATE_STATUS" ]; then
+              UPDATE_STATUS=$(grep -oE 'DIELCLOUD_UPDATE_[A-Z_]+' "$RESULT_FILE" | sort -u || true)
+            fi
+            if [ "$UPDATE_STATUS" = "DIELCLOUD_UPDATE_ERROR" ]; then
+              CRON_STATUS="failed"
+              ERROR_SIG="DIELCLOUD_UPDATE_ERROR: upstream could not be read, nothing synced"
+              echo "::warning::diel-cloud-update ended with DIELCLOUD_UPDATE_ERROR - recorded as failed"
+            fi
           fi
 
           # run_ok to Langfuse, on the skill run's trace (no-op without LANGFUSE_* keys).

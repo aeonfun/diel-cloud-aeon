@@ -68,6 +68,8 @@ gh api "repos/<UPSTREAM>" --jq '.default_branch'                    # -> UP_DEFA
 gh api "repos/<UPSTREAM>/commits/<UP_DEFAULT>" --jq '.sha'          # -> HEAD_SHA (HEAD7 = first 7 chars)
 ```
 
+If any of these calls still fails after one retry (5xx, network error, unparseable body), upstream cannot be read: stop with `DIELCLOUD_UPDATE_ERROR`, log and notify the error, change nothing. The runner records that status as a failed run.
+
 ### S2a. One update PR at a time (sync mode)
 
 The state file on `main` still holds the old baseline until an open sync PR merges, so a second PR from it would carry the same commits again and two branches would each move the watermark. A migrate PR moves the state file too. Check before doing any work, including before persisting a `reset=`:
@@ -286,6 +288,8 @@ Pass `--mute-key "diel-cloud-update:${HEAD7}"` so a muted sync doesn't re-ping f
 
 ## Exit taxonomy
 
+The **last line of your final message** is the run's one final status from this table, exactly as `Status: DIELCLOUD_UPDATE_<CODE>` (for example `Status: DIELCLOUD_UPDATE_IN_SYNC`), after the `## Summary`. The runner reads it: `DIELCLOUD_UPDATE_ERROR` is recorded as a failed run, anything else as a success. An error you logged and then carried on from (S2b) is not the final status.
+
 | Code | When | Notify |
 |------|------|--------|
 | `DIELCLOUD_UPDATE_OK` | PR opened with ≥1 clean file (conflicts, if any, listed in it) | Yes - PR link |
@@ -300,7 +304,7 @@ Pass `--mute-key "diel-cloud-update:${HEAD7}"` so a muted sync doesn't re-ping f
 | `DIELCLOUD_UPDATE_BASELINE_SET` | First run - watermark anchored, nothing applied | One-line notify |
 | `DIELCLOUD_UPDATE_IS_UPSTREAM` | This instance is the upstream repo itself | No (log only) |
 | `DIELCLOUD_UPDATE_BASELINE_UNREACHABLE` | Baseline is not an ancestor of HEAD (history rewrite) | Yes - asks for `reset=` |
-| `DIELCLOUD_UPDATE_ERROR` | `scripts/diel_cloud_update.py` could not read upstream or the repo - nothing applied | Yes - the error |
+| `DIELCLOUD_UPDATE_ERROR` | GitHub or `scripts/diel_cloud_update.py` could not read upstream or the repo - nothing applied | Yes - the error |
 
 ## Constraints
 

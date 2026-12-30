@@ -44,7 +44,20 @@ export function emit(data: unknown, human: () => void) {
 // Print a left-aligned column table. `headers` label the columns; each row is a
 // string per column. Column widths size to the widest cell (header included).
 export function truncate(s: string, n: number) {
-  return s.length > n ? s.slice(0, n - 1) + '…' : s
+  if (s.length > n) {
+    const end = n - 1
+    let prefix = s.slice(0, end)
+    // String#slice counts UTF-16 code units; keep a valid pair together.
+    if (n > 0 && prefix.length > 0 && prefix.length < s.length) {
+      const last = prefix.charCodeAt(prefix.length - 1)
+      const next = s.charCodeAt(prefix.length)
+      if (last >= 0xd800 && last <= 0xdbff && next >= 0xdc00 && next <= 0xdfff) {
+        prefix = prefix.slice(0, -1)
+      }
+    }
+    return prefix + '…'
+  }
+  return s
 }
 
 export function table(headers: string[], rows: string[][]) {
