@@ -799,3 +799,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-29,token-report,claude-sonnet-5-5,18,7549,376466,43477
 2026-12-29,tweet-digest,claude-sonnet-5-5,16,2294,239587,22859
 2026-12-30,token-report,claude-sonnet-5-5,18,7310,381420,43435
+2026-12-30,diel-cloud-update,claude-sonnet-5-5,44,6756,1054032,58136
