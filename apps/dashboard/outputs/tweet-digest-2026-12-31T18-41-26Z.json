@@ -1,0 +1,100 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Tweet Digest",
+        "description": "Digest for 2026-12-31"
+      },
+      "children": [
+        "date",
+        "section1",
+        "sep1",
+        "section2"
+      ]
+    },
+    "date": {
+      "type": "Heading",
+      "props": {
+        "text": "Tweet Digest: 2026-12-31",
+        "level": "h2"
+      }
+    },
+    "section1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "badge1",
+        "tweet1",
+        "link1"
+      ]
+    },
+    "badge1": {
+      "type": "Badge",
+      "props": {
+        "text": "Theme: Vulnerability disclosures",
+        "variant": "outline"
+      }
+    },
+    "tweet1": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Scanner finding in RAGFlow (@infiniflowai) let a logged-in user read another customer's document images and stored files; fixed in 0.27.3, CVE-2026-156860"
+      }
+    },
+    "link1": {
+      "type": "Link",
+      "props": {
+        "label": "link",
+        "href": "https://x.com/aeonframework/status/2138560814697123929"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "section2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "badge2",
+        "tweet2",
+        "link2"
+      ]
+    },
+    "badge2": {
+      "type": "Badge",
+      "props": {
+        "text": "Theme: Product spotlight",
+        "variant": "outline"
+      }
+    },
+    "tweet2": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Daily product spotlight series continues, today's pick is Minitor"
+      }
+    },
+    "link2": {
+      "type": "Link",
+      "props": {
+        "label": "link",
+        "href": "https://x.com/aeonframework/status/2138651173028507813"
+      }
+    }
+  }
+}

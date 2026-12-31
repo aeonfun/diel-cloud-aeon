@@ -1,17 +1,11 @@
 {
   "skill": "tweet-digest",
-  "last_analyzed": "2026-12-30T22:30:05Z",
+  "last_analyzed": "2026-12-31T18:41:26Z",
   "quality_score": 3,
-  "assessment": "Completes the account-based digest job with three specific @aeonframework tweets, each linked to a status URL and grouped under themes; the claims are tweet-sourced and plausible, but the digest is thin, gives no per-tweet dates or fetch window, and I could not verify the linked tweets.",
+  "assessment": "Matches the account-based digest format with two attributed tweets dated today, but it is thin (two items, no sourcing or fetch metadata shown), and the CVE and version specifics cannot be checked from the output alone.",
   "flags": [],
-  "avg_score": 2.63,
+  "avg_score": 2.67,
   "history": [
-    {
-      "date": "2026-11-02",
-      "score": 2,
-      "ts": "2026-11-02T22:44:01Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-03",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-12-30",
       "score": 3,
       "ts": "2026-12-30T22:30:05Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-31",
+      "score": 3,
+      "ts": "2026-12-31T18:41:26Z",
       "harness": "claude"
     }
   ]
