@@ -1,17 +1,11 @@
 {
   "skill": "token-report",
-  "last_analyzed": "2026-12-30T08:40:37Z",
+  "last_analyzed": "2026-12-31T10:44:43Z",
   "quality_score": 4,
-  "assessment": "Substantive, well-structured token report with timestamped, specific API sources and internally consistent figures (24h price move, 2.6x volume, and 297/223 buy-sell ratio all check out); minor flaw: a garbled buy/sell-ratio sentence that contradicts its own 1.33 figure.",
+  "assessment": "Substantive, well-structured token report with cited endpoints, fetch times, and internally consistent arithmetic (e.g., -7.9%, 1.53 buy/sell ratio, +72.6% 30d); live figures and X posts could not be independently checked here, and social data comes via a Grok search summary.",
   "flags": [],
   "avg_score": 4,
   "history": [
-    {
-      "date": "2026-11-04",
-      "score": 4,
-      "ts": "2026-11-04T11:16:14Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-05",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2026-12-30",
       "score": 4,
       "ts": "2026-12-30T08:40:37Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-31",
+      "score": 4,
+      "ts": "2026-12-31T10:44:43Z",
       "harness": "claude"
     }
   ]
