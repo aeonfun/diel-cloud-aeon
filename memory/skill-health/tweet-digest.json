@@ -1,17 +1,11 @@
 {
   "skill": "tweet-digest",
-  "last_analyzed": "2026-12-31T18:41:26Z",
+  "last_analyzed": "2027-01-01T22:15:22Z",
   "quality_score": 3,
-  "assessment": "Matches the account-based digest format with two attributed tweets dated today, but it is thin (two items, no sourcing or fetch metadata shown), and the CVE and version specifics cannot be checked from the output alone.",
+  "assessment": "Completes the account-based digest with two themed, linked posts from one tracked account, but it is thin and gives no fetch context to verify the CVE, figures, or status IDs.",
   "flags": [],
-  "avg_score": 2.67,
+  "avg_score": 2.7,
   "history": [
-    {
-      "date": "2026-11-03",
-      "score": 2,
-      "ts": "2026-11-03T18:39:36Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-04",
       "score": 2,
@@ -184,6 +178,12 @@
       "date": "2026-12-31",
       "score": 3,
       "ts": "2026-12-31T18:41:26Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2027-01-01",
+      "score": 3,
+      "ts": "2027-01-01T22:15:22Z",
       "harness": "claude"
     }
   ]

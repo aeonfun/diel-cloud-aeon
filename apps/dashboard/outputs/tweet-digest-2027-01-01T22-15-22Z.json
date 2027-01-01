@@ -1,0 +1,98 @@
+{
+  "root": "digest-card",
+  "state": {},
+  "elements": {
+    "digest-card": {
+      "type": "Card",
+      "props": {
+        "title": "Tweet Digest: 2027-01-01"
+      },
+      "children": [
+        "sec-security",
+        "sep-1",
+        "sec-milestones"
+      ]
+    },
+    "sec-security": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-security",
+        "tweet-security",
+        "link-security"
+      ]
+    },
+    "heading-security": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Security disclosures",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "tweet-security": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Scanner found a go-json bug where one null in the wrong spot could crash apps using JSON path lookups; fixed in 0.12.0 (CVE-2026-158876)"
+      },
+      "children": []
+    },
+    "link-security": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2138923182581280882"
+      },
+      "children": []
+    },
+    "sep-1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      },
+      "children": []
+    },
+    "sec-milestones": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "heading-milestones",
+        "tweet-milestones",
+        "link-milestones"
+      ]
+    },
+    "heading-milestones": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Milestones",
+        "level": "h3"
+      },
+      "children": []
+    },
+    "tweet-milestones": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "New Year post: 120+ projects secured and 1,200+ PRs merged in 2026, with a push to keep grinding in 2027"
+      },
+      "children": []
+    },
+    "link-milestones": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2138955545537101828"
+      },
+      "children": []
+    }
+  }
+}
