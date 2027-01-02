@@ -1,8 +1,8 @@
 *$AEON: SLIDING*
 
-Price -3.7% over 24h on 0.29x volume, thin selling rather than a break.
+Price fell 17.0% in 24h on 0.84x the 7d average volume, thin selling, after a $17.1K whale sell on 01-01.
 
-Price $0.00004138 (-3.7% 24h) | Liq $530.3K (-2.8% since last report) | Vol $22.4K (0.29× 7d)
-Buys/Sells 59/55 (ratio 1.07) | Whales: 2
+Price $0.0000364 (-17.0% 24h) | Liq $483.9K (-8.8% since last report, 27h) | Vol $63.1K (0.84× 7d)
+Buys/Sells 107/43 (ratio 2.49) | Whales: 10 (4 buys / 6 sells)
 
 Chart: https://www.geckoterminal.com/base/pools/0x4a9b9e13975d26f4e3e17c655593bb82145dd4452aedafb826d856b817c9cfd4

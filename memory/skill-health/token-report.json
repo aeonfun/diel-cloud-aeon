@@ -1,17 +1,11 @@
 {
   "skill": "token-report",
-  "last_analyzed": "2027-01-01T06:46:03Z",
+  "last_analyzed": "2027-01-02T10:16:32Z",
   "quality_score": 4,
-  "assessment": "Substantive, structured token report with timestamped sources; the 7d, 30d, volume-ratio, and buy/sell figures reconcile arithmetically, though the live API values could not be independently re-fetched here.",
+  "assessment": "Substantive, well-structured price report with timestamped sources; the key figures reconcile (e.g., -17.0% from $0.0000438, -8.8% liquidity, 0.84x volume, 2.49 buy/sell ratio), though the underlying API data and X posts cannot be independently verified from here.",
   "flags": [],
   "avg_score": 4,
   "history": [
-    {
-      "date": "2026-11-06",
-      "score": 4,
-      "ts": "2026-11-06T08:33:48Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-07",
       "score": 4,
@@ -184,6 +178,12 @@
       "date": "2027-01-01",
       "score": 4,
       "ts": "2027-01-01T06:46:03Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2027-01-02",
+      "score": 4,
+      "ts": "2027-01-02T10:16:32Z",
       "harness": "claude"
     }
   ]
