@@ -175,10 +175,10 @@
     "last_quality_score": 4
   },
   "tweet-digest": {
-    "last_status": "dispatched",
-    "last_success": "2027-01-01T22:15:34Z",
-    "total_runs": 174,
-    "total_successes": 165,
+    "last_status": "success",
+    "last_success": "2027-01-02T17:07:21Z",
+    "total_runs": 175,
+    "total_successes": 166,
     "total_failures": 9,
     "consecutive_failures": 0,
     "success_rate": 0.95,
