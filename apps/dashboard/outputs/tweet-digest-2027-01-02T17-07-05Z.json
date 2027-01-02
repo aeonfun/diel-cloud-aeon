@@ -1,0 +1,193 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Tweet Digest",
+        "description": "Tweet Digest: 2027-01-02"
+      },
+      "children": [
+        "theme1",
+        "stack1",
+        "sep1",
+        "theme2",
+        "stack2"
+      ]
+    },
+    "theme1": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Security research output",
+        "level": "h3"
+      }
+    },
+    "stack1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "g1",
+        "g2",
+        "g3"
+      ]
+    },
+    "g1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "tw1",
+        "lk1"
+      ]
+    },
+    "tw1": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Year-end tally: 87 published CVEs, 231 fixes, 160 products hardened, 71 CVEs in December alone"
+      }
+    },
+    "lk1": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2139356935136989473"
+      }
+    },
+    "g2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "tw2",
+        "lk2"
+      ]
+    },
+    "tw2": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Scanner found a null-handling crash in go-json path lookups (238K+ dependent repos), fixed in 0.12.0"
+      }
+    },
+    "lk2": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2139356932045734334"
+      }
+    },
+    "g3": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "tw3",
+        "lk3"
+      ]
+    },
+    "tw3": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "High severity auth bypass patched in RuView: live stream watchable without the access token"
+      }
+    },
+    "lk3": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2139356926097969561"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "theme2": {
+      "type": "Heading",
+      "props": {
+        "text": "Theme: Community / weekly recap",
+        "level": "h3"
+      }
+    },
+    "stack2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "g4",
+        "g5"
+      ]
+    },
+    "g4": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "tw4",
+        "lk4"
+      ]
+    },
+    "tw4": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Happy New Year note thanking builders for 2026"
+      }
+    },
+    "lk4": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2139356938425311707"
+      }
+    },
+    "g5": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "tw5",
+        "lk5"
+      ]
+    },
+    "tw5": {
+      "type": "TweetCard",
+      "props": {
+        "author": "aeonframework",
+        "handle": "@aeonframework",
+        "text": "Weekly recap closer asking for a repo star and pointing to Telegram"
+      }
+    },
+    "lk5": {
+      "type": "Link",
+      "props": {
+        "label": "View tweet",
+        "href": "https://x.com/aeonframework/status/2139356940706721987"
+      }
+    }
+  }
+}

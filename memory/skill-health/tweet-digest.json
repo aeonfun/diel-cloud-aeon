@@ -1,17 +1,11 @@
 {
   "skill": "tweet-digest",
-  "last_analyzed": "2027-01-01T22:15:22Z",
+  "last_analyzed": "2027-01-02T17:07:05Z",
   "quality_score": 3,
-  "assessment": "Completes the account-based digest with two themed, linked posts from one tracked account, but it is thin and gives no fetch context to verify the CVE, figures, or status IDs.",
+  "assessment": "Completes the account-based digest job with five tweets from one tracked account, grouped by theme and linked, with consistent dates. It is thin and mostly restates tweets with no time window or analysis, and its specifics cannot be checked from the output alone.",
   "flags": [],
-  "avg_score": 2.7,
+  "avg_score": 2.73,
   "history": [
-    {
-      "date": "2026-11-04",
-      "score": 2,
-      "ts": "2026-11-04T18:41:38Z",
-      "harness": "claude"
-    },
     {
       "date": "2026-11-05",
       "score": 1,
@@ -184,6 +178,12 @@
       "date": "2027-01-01",
       "score": 3,
       "ts": "2027-01-01T22:15:22Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2027-01-02",
+      "score": 3,
+      "ts": "2027-01-02T17:07:05Z",
       "harness": "claude"
     }
   ]
